@@ -424,16 +424,47 @@ A diretiva @extends('layouts.app') permite que a view do cardápio utilize o lay
 ### Saídas
 <!-- php artisan route:list --except-vendor e a mensagem de erro do item 4 -->
 ```
-(cole aqui a saída do terminal)
+PS C:\Users\breno\Documents\pweb1-atividades\aula06-pratica\laravel> php artisan route:list --except-vendor
+
+
+  GET|HEAD       admin ................................................................................................................................ routes/web.php:98
+  GET|HEAD       boas-vindas/{turma?} ................................................................................................................. routes/web.php:92
+  GET|HEAD       cardapio-do-dia .......................................................................................................... cardapio › routes/web.php:126
+  GET|HEAD       cartao ............................................................................................................................... routes/web.php:18
+  GET|HEAD       contato ................................................................................................................... contato › routes/web.php:147
+  GET|HEAD       em-breve ............................................................................................................................ routes/web.php:102
+  GET|HEAD       feira ............................................................................................................................... routes/web.php:114
+  GET|HEAD       idade/{ano} .......................................................................................................................... routes/web.php:86
+  GET|HEAD       inicio ....................................................................................................................... inicio › routes/web.php:8
+  GET|HEAD       loja ................................................................................................................................ routes/web.php:106
+  GET|HEAD       meu-nome ............................................................................................................................. routes/web.php:14
+  GET|HEAD       perfil-criado ........................................................................................................................ routes/web.php:54
+  GET|HEAD       perfil-json .......................................................................................................................... routes/web.php:34
+  GET|HEAD       produtos ................................................................................................................. produtos › routes/web.php:120
+  GET|HEAD       produtos-antigos .................................................................................................................... routes/web.php:110
+  GET|HEAD       quem-somos .................................................................................................................. sobre › routes/web.php:141
+  GET|HEAD       tabuada/{numero} ..................................................................................................................... routes/web.php:76
+
+                                                                                                                                                      Showing [17] routes
+                                                                                                                                                     erro enunciado 4: Route [sobree] not defined.
 ```
 
 ### Caminho da requisição
 _(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
+a) Todas as 17 rotas listadas são atendidas por Closure. Nenhuma é atendida por Controller.
+Sei disso porque, na coluna Action, as rotas aparecem associadas diretamente ao arquivo routes/web.php, onde foram definidas utilizando funções anônimas (function). Uma rota atendida por Controller apresentaria o nome da classe e do método responsável pela execução.
+
+b) Porque os links do menu utilizam os nomes das rotas através da função route(), e não os endereços diretamente.
+Assim, mesmo alterando o endereço de uma rota no arquivo web.php, o link continua funcionando porque seu nome permanece o mesmo.
+
+c) Route [sobree] not defined. O erro aparece em todas as páginas que utilizam o layout layouts.app, porque o menu foi incluído nesse layout através de:
+
+@include('partials.menu')
+
+Como o menu está presente em várias páginas, quando o Laravel tenta carregar o layout, ele também tenta encontrar a rota sobree, que não existe.
+Por isso, o erro não aparece apenas na página Sobre, mas em todas as páginas que utilizam esse menu.
 
 
 ## A07: Do closure ao controller
