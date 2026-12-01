@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,6 +9,9 @@
 
     <header>
         <h1>Feira Digital</h1>
+
+        @include('partials.menu')
+
         <hr>
     </header>
 
