@@ -2,6 +2,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CardapioController;
 
 // Página inicial - Atividade 06
 
@@ -121,20 +122,10 @@ Route::get('/produtos', function () {
     return 'Página de produtos!';
 })->name('produtos');
 
-// Atividade 05 e 06 - Cardápio da feira
+// Atividade 07 - Cardápio utilizando Controller
 
-Route::get('/cardapio-do-dia', function () {
-    $pratos = [
-        ['nome' => 'Baião de dois', 'preco' => 18.0],
-        ['nome' => 'Tapioca de queijo', 'preco' => 8.5],
-        ['nome' => 'Cuscuz com ovo', 'preco' => 7.0],
-        ['nome' => '<b>Panelada</b>', 'preco' => 25.0],
-    ];
-
-    return view('cardapio', [
-        'pratos' => $pratos
-    ]);
-})->name('cardapio');
+Route::get('/cardapio-do-dia', [CardapioController::class, 'index'])
+    ->name('cardapio');
 
 // Rota Sobre
 
