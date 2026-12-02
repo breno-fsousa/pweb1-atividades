@@ -675,15 +675,50 @@ Porque o método showJson() utiliza response()->json() para devolver os dados di
 ### Saídas
 <!-- mensagens de erro dos testes (a) e (b), mensagem de sucesso do teste (c), curl.exe -i do teste (d) -->
 ```
-(cole aqui a saída do terminal)
+HTTP/1.1 419 unknown status
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Content-Type: text/html; charset=utf-8
+
+HTTP/1.1 419 unknown status
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Content-Type: text/html; charset=utf-8
+
+HTTP/1.1 419 unknown status
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Content-Type: text/html; charset=utf-8
+
 ```
 
 ### Caminho da requisição
 _(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
-d) _(responda aqui)_
+a) The nome field is required.
+The email field is required.
+The produto field is required.
+The quantidade field is required.
+O campo telefone não apresenta erro porque é opcional (nullable).
+
+No teste (a), ao enviar o formulário vazio, apareceram mensagens informando que nome, e-mail, produto e quantidade são campos obrigatórios.
+No teste (b), apareceram mensagens informando que a quantidade deve ser no mínimo 1 e que o telefone deve possuir exatamente 11 dígitos.
+Os dados que já tinham sido digitados continuaram nos campos após a validação. Isso acontece por causa da função `old()`, que recupera os valores preenchidos anteriormente.
+
+b) O curl.exe recebe erro 419 porque envia uma requisição POST sem o token CSRF e sem a sessão correspondente. A diretiva `@csrf` adiciona ao formulário um campo oculto chamado `_token`, que contém um código de segurança utilizado pelo Laravel para verificar a autenticidade da requisição.
+
+c) O caminho começa quando o usuário preenche o formulário e clica em Enviar. O navegador realiza uma requisição POST para `/inscricao`, que chama o método `store()` do InscricaoController.
+O método valida os dados e, se estiverem corretos, redireciona para a rota `inscricao.create`, enviando uma mensagem de sucesso. O navegador realiza uma nova requisição GET, executa o método `create()` e apresenta novamente o formulário com a mensagem de confirmação.
+Aconteceram duas requisições HTTP: uma POST e uma GET.
+
+d) O método `store()` redireciona para evitar que os dados do formulário sejam enviados novamente ao atualizar a página.
+Se ele devolvesse a view diretamente, ao apertar F5 o navegador poderia solicitar a confirmação para reenviar os dados, causando uma possível duplicidade na inscrição.
+Com o redirecionamento, é utilizado o padrão POST-Redirect-GET, no qual o formulário é enviado por POST e, depois do processamento, o navegador recebe um redirecionamento e realiza uma nova requisição GET.
 
