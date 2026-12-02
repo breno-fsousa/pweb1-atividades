@@ -3,6 +3,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CardapioController;
+use App\Http\Controllers\ProdutoController;
 
 // Página inicial - Atividade 06
 
@@ -118,9 +119,18 @@ Route::get('/feira', function () {
 
 // Atividade 06 - Menu completo e rotas com nome
 
-Route::get('/produtos', function () {
-    return 'Página de produtos!';
-})->name('produtos');
+// Atividade 08 - Produtos, detalhes e categorias
+
+Route::get('/produtos', [ProdutoController::class, 'index'])
+    ->name('produtos');
+
+Route::get('/produtos/categoria/{categoria}', [ProdutoController::class, 'categoria'])
+    ->whereAlpha('categoria')
+    ->name('produtos.categoria');
+
+Route::get('/produtos/{id}', [ProdutoController::class, 'show'])
+    ->whereNumber('id')
+    ->name('produtos.show');
 
 // Atividade 07 - Cardápio utilizando Controller
 
