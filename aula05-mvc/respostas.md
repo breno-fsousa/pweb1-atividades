@@ -156,3 +156,39 @@ O status é 302 Found e o cabeçalho é Location, que traz a URL de destino. O n
 2. Por que o link continuou funcionando: ...
 
 Porque o link usa route('sobre'), que procura a rota pelo nome, e não pelo caminho. O nome não mudou, então o Laravel gerou o link novo (/quem-somos) sozinho. Se o link tivesse a URL escrita à mão (href="/sobre"), ele quebraria. Por isso o guia pede route() em todos os links.
+
+## Atividade 04
+
+### GET /mensagem no navegador
+```
+Essa página não existe no sistema da MotorPrime.
+```
+### curl.exe -i -X POST /mensagem
+```
+PS C:\Users\breno\Documents\pweb1-atividades\aula05-mvc> curl.exe -i -X POST http://127.0.0.1:8000/mensagem
+HTTP/1.1 419 unknown status
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+date: Wed, 02 Dec 2026 23:28:16 GMT
+Content-Type: text/html; charset=utf-8
+```
+
+### Tabela
+| Situação | Status esperado |
+|---|---|
+| GET em `/sobre` ou `/quem-somos` | `200` |
+| GET em `/inicio` | `302` |
+| GET em `/servicos/abc` | `404` |
+| GET em `/mensagem` | `405` (ou `404`, se a fallback estiver ativa) |
+| POST em `/mensagem` pelo curl | `419` |
+
+### Respostas
+1. A proteção do 419 e o cookie relacionado: ...
+
+É a proteção CSRF (Cross-Site Request Forgery). Ela impede que um site malicioso faça o navegador do usuário enviar uma requisição de escrita (POST, PUT, DELETE) para o seu sistema usando a sessão dele. Para isso, o Laravel exige que toda requisição desse tipo traga um token que só a sua própria página conhece. O curl não tem o token, então o Laravel recusa com 419 ("Page Expired").
+
+2. Como o formulário passa pela proteção: ...
+
+Com a diretiva @csrf dentro do <form>. Ela coloca no HTML um campo escondido chamado _token, com o token da sessão do usuário. Quando o formulário é enviado, o token viaja junto, o Laravel compara com o da sessão e, se baterem, aceita. Você vai fazer isso na Atividade 09.
