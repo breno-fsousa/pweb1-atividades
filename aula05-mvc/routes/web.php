@@ -13,3 +13,11 @@ Route::get('/sobre', function () {
 Route::get('/contato', function () {
     return view('contato');
 });
+
+Route::get('/servicos/{id}', function (int $id) {
+    return "Detalhes do serviço número {$id}";
+})->whereNumber('id');
+
+Route::get('/saudacao/{nome?}', function (string $nome = 'cliente') {
+    return "Olá, {$nome}!";
+});
