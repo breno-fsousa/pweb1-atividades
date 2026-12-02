@@ -469,6 +469,23 @@ Por isso, o erro não aparece apenas na página Sobre, mas em todas as páginas 
 
 ## A07: Do closure ao controller
 
+Closure atividade 05
+
+## // Atividade 05 - Cardápio da feira
+
+Route::get('/cardapio-do-dia', function () {
+    $pratos = [
+        ['nome' => 'Baião de dois', 'preco' => 18.0],
+        ['nome' => 'Tapioca de queijo', 'preco' => 8.5],
+        ['nome' => 'Cuscuz com ovo', 'preco' => 7.0],
+        ['nome' => '<b>Panelada</b>', 'preco' => 25.0],
+    ];
+
+    return view('cardapio', [
+        'pratos' => $pratos
+    ]);
+})->name('cardapio');
+
 ### Saídas
 <!-- trecho da rota antes e depois, curl.exe -i de antes e de depois, mensagem de erro sem o use -->
 ```
@@ -479,10 +496,38 @@ Por isso, o erro não aparece apenas na página Sobre, mas em todas as páginas 
 _(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
-d) _(responda aqui)_
+a) Antes:
+    Route::get('/cardapio-do-dia', function () {
+    $pratos = [
+        ['nome' => 'Baião de dois', 'preco' => 18.0],
+        ['nome' => 'Tapioca de queijo', 'preco' => 8.5],
+        ['nome' => 'Cuscuz com ovo', 'preco' => 7.0],
+        ['nome' => '<b>Panelada</b>', 'preco' => 25.0],
+    ];
+
+    return view('cardapio', [
+        'pratos' => $pratos
+    ]);
+})->name('cardapio');
+
+    Depois:
+    Route::get('/cardapio-do-dia', [CardapioController::class, 'index'])
+    ->name('cardapio');
+
+Antes, a rota do cardápio utilizava uma Closure no arquivo `routes/web.php`, contendo o array de pratos e o retorno da view.
+Depois, a rota passou a chamar o método `index()` do `CardapioController`, mantendo o mesmo endereço e o nome `cardapio`.
+O array de pratos e a lógica de carregamento da view saíram do `web.php` e foram transferidos para `app/Http/Controllers/CardapioController.php`, ficando organizados nos métodos `pratos()` e `index()`.
+Assim, o projeto ficou mais organizado, separando as rotas da lógica da aplicação.
+
+b) O usuário acessa a rota `/cardapio-do-dia`, que está definida no `web.php`. A rota encaminha a requisição para o método `index()` do `CardapioController`. O Controller obtém a lista de pratos e envia os dados para a view `cardapio.blade.php`, que apresenta o conteúdo no navegador.
+A parte do MVC que entrou no desenho foi o Controller, responsável por controlar a lógica e fazer a comunicação entre as rotas e a View.
+
+c) O erro aconteceu porque removi a linha `use App\Http\Controllers\CardapioController;` do arquivo `web.php`. Sem essa importação, o Laravel não consegue localizar a classe CardapioController utilizada na rota.
+Mensagem esperada: `Class "CardapioController" not found`.
+Para corrigir, adicionei novamente a linha de importação no início do arquivo.
+
+d) A vantagem de utilizar o Controller é deixar o código mais organizado e facilitar sua manutenção. Ele separa a lógica da aplicação das rotas, evitando que o arquivo `web.php` fique muito grande.
+Além disso, permite reutilizar métodos, facilita os testes e torna o projeto mais fácil de desenvolver e modificar. Mesmo que o usuário veja a mesma página, a estrutura interna do código fica melhor organizada.
 
 
 ## A08: Estoque e categorias
