@@ -6,9 +6,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/sobre', function () {
+Route::get('/quem-somos', function () {
     return 'MotorPrime: sistema de gestão de ordens de serviço da oficina mecânica';
-});
+})->name('sobre');
 
 Route::get('/contato', function () {
     return view('contato');
@@ -20,4 +20,10 @@ Route::get('/servicos/{id}', function (int $id) {
 
 Route::get('/saudacao/{nome?}', function (string $nome = 'cliente') {
     return "Olá, {$nome}!";
+});
+
+Route::redirect('/inicio', '/');
+
+Route::fallback(function () {
+    return response('Essa página não existe no sistema da MotorPrime.', 404);
 });

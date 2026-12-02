@@ -118,3 +118,4 @@ O trecho é o ->whereNumber('id'). Ele acrescenta uma restrição à rota: o {id
 2. O que o ? muda e o que acontece sem o valor padrão: ...
 
 Sem o ?, o parâmetro é obrigatório e /saudacao daria 404. Com o ?, ele passa a ser opcional e a URL /saudacao também casa com a rota. Mas, quando o parâmetro não vem na URL, o Laravel não tem valor para colocar no $nome. Por isso a função precisa de um valor padrão. Sem ele, a função exige um argumento que ninguém forneceu, e a página quebra com erro 500.
+
