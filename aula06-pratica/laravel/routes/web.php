@@ -4,6 +4,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CardapioController;
 use App\Http\Controllers\ProdutoController;
+use App\Http\Controllers\InscricaoController;
 
 // Página inicial - Atividade 06
 
@@ -153,3 +154,11 @@ Route::get('/quem-somos', function () {
 Route::get('/contato', function () {
     return 'Entre em contato com a Feira Digital!';
 })->name('contato');
+
+// Atividade 10 - Inscrição de produtores
+
+Route::get('/inscricao', [InscricaoController::class, 'create'])
+    ->name('inscricao.create');
+
+Route::post('/inscricao', [InscricaoController::class, 'store'])
+    ->name('inscricao.store');
