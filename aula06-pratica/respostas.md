@@ -535,16 +535,52 @@ Além disso, permite reutilizar métodos, facilita os testes e torna o projeto m
 ### Saídas
 <!-- curl.exe -i de /produtos/categoria/doces, /produtos/categoria/frutas e /produtos/categoria/123 -->
 ```
-(cole aqui a saída do terminal)
+PS C:\Users\breno\Documents\pweb1-atividades\aula06-pratica\laravel> curl.exe -i http://127.0.0.1:8000/produtos/categoria/doces
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Wed, 02 Dec 2026 01:00:47 GMT
+
+PS C:\Users\breno\Documents\pweb1-atividades\aula06-pratica\laravel> curl.exe -i http://127.0.0.1:8000/produtos/categoria/frutas
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+date: Wed, 02 Dec 2026 01:01:54 GMT
+Content-Type: text/html; charset=utf-8
+
+PS C:\Users\breno\Documents\pweb1-atividades\aula06-pratica\laravel> curl.exe -i http://127.0.0.1:8000/produtos/categoria/123
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+date: Wed, 02 Dec 2026 01:02:00 GMT
+Content-Type: text/html; charset=utf-8
+
 ```
 
 ### Caminho da requisição
 _(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
+/produtos/categoria/frutas: quem respondeu foi o método categoria() do ProdutoController. A rota aceita a palavra frutas, mas o array_filter() não encontra nenhum produto dessa categoria. Então, o abort(404) é executado. Aparece a página de erro 404 do Laravel.
+/produtos/categoria/123: quem respondeu foi o próprio sistema de rotas do Laravel. Isso acontece porque usamos whereAlpha('categoria'), que permite somente letras. Como 123 contém números, a rota não é aceita. Também aparece a página de erro 404 do Laravel.
+
+b) O array_filter() mantém as chaves originais dos produtos, evitando alterar os dados de identificação.
+Isso é importante porque cada produto possui seu próprio id, utilizado no link:
+route('produtos.show', $produto['id'])
+Assim, mesmo depois de filtrar os produtos por categoria, cada link continua direcionando para o produto correto, sem confundir sua identificação.
+Observação: as chaves do array e o campo id são coisas diferentes. No nosso código, o campo id é o que realmente identifica o produto no link. O array_values() reorganiza as chaves do array, mas não altera o campo id.
+
+c) Isso é possível porque os dois métodos retornam a mesma view (produtos.index), mas enviam conjuntos diferentes de dados.
+- O método index() envia todos os produtos cadastrados.
+- O método categoria() envia somente os produtos que pertencem à categoria escolhida.
+A view não precisa saber de onde vieram os dados. Ela apenas recebe a variável $produtos e apresenta as informações na tela.
 
 
 ## A09: Um produto em JSON
