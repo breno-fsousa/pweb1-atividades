@@ -24,6 +24,10 @@ Route::get('/saudacao/{nome?}', function (string $nome = 'cliente') {
 
 Route::redirect('/inicio', '/');
 
+Route::post('/mensagem', function () {
+    return 'Mensagem recebida';
+});
+
 Route::fallback(function () {
     return response('Essa página não existe no sistema da MotorPrime.', 404);
 });
