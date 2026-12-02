@@ -75,6 +75,20 @@ class ProdutoController extends Controller
         ]);
     }
 
+    // Exibe um produto em JSON
+public function showJson(int $id)
+{
+    foreach ($this->produtos() as $produto) {
+        if ($produto['id'] === $id) {
+            return response()->json($produto, 200);
+        }
+    }
+
+    return response()->json([
+        'erro' => "Produto $id não encontrado"
+    ], 404);
+}
+
     // Filtra os produtos por categoria
     public function categoria(string $categoria)
     {
