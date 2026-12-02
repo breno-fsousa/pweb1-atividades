@@ -119,3 +119,40 @@ O trecho é o ->whereNumber('id'). Ele acrescenta uma restrição à rota: o {id
 
 Sem o ?, o parâmetro é obrigatório e /saudacao daria 404. Com o ?, ele passa a ser opcional e a URL /saudacao também casa com a rota. Mas, quando o parâmetro não vem na URL, o Laravel não tem valor para colocar no $nome. Por isso a função precisa de um valor padrão. Sem ele, a função exige um argumento que ninguém forneceu, e a página quebra com erro 500.
 
+## Atividade 03
+
+### curl.exe -i /inicio
+```
+HTTP/1.1 302 Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Wed, 02 Dec 2026 23:14:38 GMT
+Location: /
+Content-Type: text/html; charset=utf-8
+```
+
+### curl.exe -i /qualquer-coisa
+```
+PS C:\Users\breno\Documents\pweb1-atividades\aula05-mvc> curl.exe -i http://127.0.0.1:8000/qualquer-coisa
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Wed, 02 Dec 2026 23:15:06 GMT
+Content-Type: text/html; charset=utf-8
+```
+
+### Mudei /sobre para /quem-somos e cliquei no link
+(Fui redirecionado para uma página nova: http://127.0.0.1:8000/quem-somos)
+
+### Respostas
+1. Status e cabeçalho do /inicio, e onde vimos na Aula 01: ...
+
+O status é 302 Found e o cabeçalho é Location, que traz a URL de destino. O navegador lê esses dois, faz uma nova requisição para o endereço do Location e mostra o resultado, sem o usuário perceber. Na Aula 01 (HTTP) é o mesmo mecanismo de redirecionamento: a família 3xx de status junto com o cabeçalho Location.
+
+2. Por que o link continuou funcionando: ...
+
+Porque o link usa route('sobre'), que procura a rota pelo nome, e não pelo caminho. O nome não mudou, então o Laravel gerou o link novo (/quem-somos) sozinho. Se o link tivesse a URL escrita à mão (href="/sobre"), ele quebraria. Por isso o guia pede route() em todos os links.
