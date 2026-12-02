@@ -588,16 +588,86 @@ A view não precisa saber de onde vieram os dados. Ela apenas recebe a variável
 ### Saídas
 <!-- curl.exe -i de um produto que existe, de um que não existe e de /produtos/abc/json -->
 ```
-(cole aqui a saída do terminal)
+PS C:\Users\breno\Documents\pweb1-atividades\aula06-pratica\laravel> curl.exe -i http://127.0.0.1:8000/produtos/1/json
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Wed, 02 Dec 2026 01:27:06 GMT
+Content-Type: application/json
+
+PS C:\Users\breno\Documents\pweb1-atividades\aula06-pratica\laravel> curl.exe -i http://127.0.0.1:8000/produtos/99/json
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Wed, 02 Dec 2026 01:27:37 GMT
+Content-Type: application/json
+
+PS C:\Users\breno\Documents\pweb1-atividades\aula06-pratica\laravel> curl.exe -i http://127.0.0.1:8000/produtos/abc/json
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+date: Wed, 02 Dec 2026 01:28:04 GMT
+Content-Type: text/html; charset=utf-8
 ```
 
 ### Caminho da requisição
 _(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
+a) 1. Produto existente – /produtos/1/json
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+    "id": 1,
+    "nome": "Queijo coalho",
+    "preco": 18,
+    "categoria": "laticinios",
+    "estoque": 12
+}
+
+
+2. Produto inexistente – /produtos/99/json
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+    "erro": "Produto 99 não encontrado"
+}
+
+3. ID inválido – /produtos/abc/json
+
+A rota não aceita letras por causa do whereNumber('id'). O Laravel não encontra uma rota compatível e retorna erro 404. Dependendo da configuração, o corpo será uma página HTML de erro ou uma resposta JSON.
+
+Comparação: o erro do produto 99 é criado pelo método showJson() e possui uma mensagem personalizada em JSON. Já o erro de abc acontece antes de chegar ao controller, pois a rota rejeita o parâmetro.
+Observação: os cabeçalhos e o corpo exatos devem ser conferidos nas saídas reais do seu curl.exe -i. Não é possível garantir o Content-Type do terceiro caso sem ver a configuração e a saída do Laravel.
+
+b) Porque quem recebe a resposta pode ser outro sistema, aplicativo ou desenvolvedor.
+Quando devolvemos o erro em JSON, o sistema consegue interpretar facilmente a mensagem e apresentar uma informação adequada ao usuário.
+Por exemplo:
+
+{
+    "erro": "Produto 99 não encontrado"
+}
+
+Isso é melhor para uma API porque mantém o mesmo formato de resposta, inclusive quando acontece um erro.
+
+c) O caminho da requisição é:
+1. O usuário acessa /produtos/2/json.
+2. O Laravel procura uma rota compatível no arquivo web.php.
+3. A rota direciona a requisição para o método showJson() do ProdutoController.
+4. O controller procura o produto com ID 2.
+5. Como o produto existe, retorna os dados em JSON com status 200.
+6. O navegador recebe e apresenta o JSON.
+Por que a View ficou de fora?
+
+Porque o método showJson() utiliza response()->json() para devolver os dados diretamente na resposta HTTP. Não é necessário criar uma página HTML com Blade, pois o objetivo é fornecer dados para uma API ou outro sistema.
 
 
 ## A10: Inscrição de produtores
