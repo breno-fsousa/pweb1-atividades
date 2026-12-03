@@ -222,3 +222,16 @@ A pasta public/ é a pasta pública do site, a única que o servidor entrega dir
 3. O que acontece sem o @endsection: ...
 
 A seção foi aberta com @section e nunca foi fechada, então o Blade não sabe onde o conteúdo termina.
+
+## Atividade 06
+
+
+### Respostas
+1. Diferença entre {{ }} e {!! !!} e a função da Aula 02: ...
+
+O {{ }} escapa o conteúdo antes de colocá-lo na página: caracteres como < e > viram &lt; e &gt;, então o navegador mostra como texto e não executa. O {!! !!} coloca o conteúdo cru, e qualquer HTML ou JavaScript dentro dele é interpretado e executado. Por baixo, o {{ }} usa o htmlspecialchars, a mesma função da Aula 02 (e que você usou na função e() do trabalho de OO). O {!! !!} só se justifica com conteúdo que você mesmo escreveu e controla, nunca com dado digitado por usuário.
+
+2. Por que @forelse em vez de @foreach com @if: ...
+
+O @forelse junta as duas coisas em uma só estrutura: percorre a lista e, se ela estiver vazia, executa o bloco @empty. Com @foreach, você precisaria de um @if (count($servicos) > 0) por fora para tratar a lista vazia. O código fica mais curto e é mais difícil esquecer o caso vazio.
+
