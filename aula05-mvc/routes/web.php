@@ -28,6 +28,17 @@ Route::post('/mensagem', function () {
     return 'Mensagem recebida';
 });
 
+Route::get('/servicos', function () {
+    $servicos = [
+        ['nome' => 'Revisão básica', 'preco' => 280.0],
+        ['nome' => 'Troca de óleo sintético', 'preco' => 385.0],
+        ['nome' => 'Funilaria (2 painéis com pintura)', 'preco' => 1900.0],
+        ['nome' => 'Alinhamento', 'preco' => 90.0],
+    ];
+
+    return view('servicos.index', ['servicos' => $servicos]);
+})->name('servicos.index');
+
 Route::fallback(function () {
     return response('Essa página não existe no sistema da MotorPrime.', 404);
 });
