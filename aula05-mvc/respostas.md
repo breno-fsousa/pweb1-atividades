@@ -192,3 +192,33 @@ Content-Type: text/html; charset=utf-8
 2. Como o formulário passa pela proteção: ...
 
 Com a diretiva @csrf dentro do <form>. Ela coloca no HTML um campo escondido chamado _token, com o token da sessão do usuário. Quando o formulário é enviado, o token viaja junto, o Laravel compara com o da sessão e, se baterem, aceita. Você vai fazer isso na Atividade 09.
+
+## Atividade 05
+
+**O que fiz:** (uma ou duas frases)
+
+### Prints
+![Início](prints/a05-inicio.png)
+![Sobre](prints/a05-sobre.png)
+![Contato](prints/a05-contato.png)
+
+### Código-fonte (Ctrl+U) de uma das páginas
+(cole um trecho e comente: tem @extends ou @yield?)
+
+### Erro ao esquecer o @endsection
+```
+(cole o erro)
+```
+
+### Respostas
+1. O HTML tem @extends ou @yield? Quem transformou o Blade: ...
+
+Não tem. O navegador só recebe HTML puro, sem nenhuma diretiva. Quem faz a transformação é o próprio Laravel, no servidor: o motor do Blade lê o arquivo .blade.php, converte as diretivas em código PHP comum, executa esse PHP e só então envia o HTML resultante na resposta. Por isso o @yield('conteudo') aparece, no código-fonte do navegador, já substituído pelo conteúdo da seção.
+
+2. Por que o CSS fica em public/css: ...
+
+A pasta public/ é a pasta pública do site, a única que o servidor entrega diretamente ao navegador (é o mesmo papel do -t public do servidor embutido do PHP na Aula 02). O arquivo CSS é pedido pelo navegador por uma URL (/css/estilo.css), então precisa estar ali. A pasta resources/views guarda os modelos do lado do servidor: o navegador não consegue acessá-la por URL, e é bom que seja assim, porque ali há código que só o servidor deve ler.
+
+3. O que acontece sem o @endsection: ...
+
+A seção foi aberta com @section e nunca foi fechada, então o Blade não sabe onde o conteúdo termina.
