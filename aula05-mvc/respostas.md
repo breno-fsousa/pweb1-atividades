@@ -235,3 +235,41 @@ O {{ }} escapa o conteúdo antes de colocá-lo na página: caracteres como < e >
 
 O @forelse junta as duas coisas em uma só estrutura: percorre a lista e, se ela estiver vazia, executa o bloco @empty. Com @foreach, você precisaria de um @if (count($servicos) > 0) por fora para tratar a lista vazia. O código fica mais curto e é mais difícil esquecer o caso vazio.
 
+## Atividade 07
+
+
+### php artisan route:list
+```
+PS C:\Users\breno\Documents\pweb1-atividades\aula05-mvc> php artisan route:list
+
+  GET|HEAD  / .......................................................................................................................... inicio › PaginaController@inicio
+  GET|HEAD  contato .................................................................................................................. contato › PaginaController@contato
+  ANY       inicio .............................................................................................................. Illuminate\Routing › RedirectController
+  POST      mensagem .................................................................................................................................. routes/web.php:23
+  GET|HEAD  saudacao/{nome?} .......................................................................................................................... routes/web.php:17
+  GET|HEAD  servicos ................................................................................................................. servicos.index › routes/web.php:27
+  GET|HEAD  servicos/{id} ............................................................................................................................. routes/web.php:13
+  GET|HEAD  sobre ........................................................................................................................ sobre › PaginaController@sobre
+  GET|HEAD  storage/{path} ......................................... storage.local › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:111
+  PUT       storage/{path} .................................. storage.local.upload › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:119
+  GET|HEAD  up ...................................................................................................................... Illuminate\Foundation › HealthCheck
+  GET|HEAD  {fallbackPlaceholder} ..................................................................................................................... routes/web.php:38
+```
+
+### Erro com o método 'sobr'
+```
+Call to undefined method App\Http\Controllers\PaginaController::sobr()
+```
+
+### Respostas
+1. O que mudou na coluna de ação: ...
+
+Antes, as três rotas apareciam com Closure (a função anônima escrita dentro do web.php). Agora aparecem como App\Http\Controllers\PaginaController@inicio (e @sobre, @contato), ou seja, o nome da classe e o método que será chamado. A lógica saiu do arquivo de rotas, que ficou só com o mapa "URL para método".
+
+2. Namespace do PaginaController e por que bate com a pasta (PSR-4): ...
+
+É App\Http\Controllers, e o arquivo está em app/Http/Controllers/. Isso é o PSR-4, a regra de autoload: o composer.json do Laravel diz que o prefixo App\ corresponde à pasta app/, e o resto do namespace corresponde às subpastas. Assim, quando o código pede App\Http\Controllers\PaginaController, o autoload sabe que deve procurar o arquivo app/Http/Controllers/PaginaController.php, sem nenhum require_once.
+
+3. O que acontece ao errar o nome do método: ...
+
+Ele tenta chamar um método que não existe e lança uma exceção, gerando um erro sem conseguir exibir a página.
