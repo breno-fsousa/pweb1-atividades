@@ -5,6 +5,8 @@
 @section('conteudo')
     <h1>Serviços</h1>
 
+    <p><a href="{{ route('servicos.create') }}">Cadastrar novo serviço</a></p>
+
     <table>
         <thead>
             <tr>
