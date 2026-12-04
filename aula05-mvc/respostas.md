@@ -273,3 +273,56 @@ Antes, as três rotas apareciam com Closure (a função anônima escrita dentro 
 3. O que acontece ao errar o nome do método: ...
 
 Ele tenta chamar um método que não existe e lança uma exceção, gerando um erro sem conseguir exibir a página.
+
+## Atividade 08
+
+
+### curl.exe -i /servicos
+```
+PS C:\Users\breno\Documents\pweb1-atividades\aula05-mvc> curl.exe -i http://127.0.0.1:8000/servicos
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Fri, 04 Dec 2026 00:27:13 GMT
+```
+
+### curl.exe -i /servicos/1
+```
+PS C:\Users\breno\Documents\pweb1-atividades\aula05-mvc> curl.exe -i http://127.0.0.1:8000/servicos/1
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Fri, 04 Dec 2026 00:27:49 GMT
+```
+
+### curl.exe -i /servicos/99
+```
+PS C:\Users\breno\Documents\pweb1-atividades\aula05-mvc> curl.exe -i http://127.0.0.1:8000/servicos/99
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+date: Fri, 04 Dec 2026 00:28:17 GMT
+Content-Type: text/html; charset=utf-8
+```
+
+
+### Respostas
+1. Conceito do mesmo método com resultados diferentes: ...
+
+É o polimorfismo (Aula 03). O calcularValor() e o descricaoDetalhada() são chamados do mesmo jeito em todos os itens, mas cada classe filha responde à sua maneira, e quem decide qual versão roda é o próprio objeto. A view não sabe se o item é revisão ou funilaria.
+
+2. O que o abort(404) faz e o status do /servicos/99: ...
+
+Ele interrompe a execução do método e lança uma exceção HTTP de "não encontrado". O Laravel captura essa exceção e a converte em uma resposta com status 404 Not Found, mostrando a página de erro padrão.
+
+3. Caminho da URL até a view: ...
+
+O caminho, para GET /servicos/1: o navegador envia a requisição ao servidor (php artisan serve), que a entrega ao public/index.php (a porta de entrada do Laravel). O Laravel carrega o framework, consulta as rotas do web.php, encontra a que casa com /servicos/{id} e chama ServicoController@show com 1. O controller monta a lista de objetos, escolhe o item e devolve view('servicos.show', ...). O Blade monta o HTML (layout mais a view, chamando os getters do objeto) e o Laravel envia a resposta ao navegador.
