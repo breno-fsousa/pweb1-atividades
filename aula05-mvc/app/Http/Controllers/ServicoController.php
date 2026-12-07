@@ -23,9 +23,15 @@ class ServicoController extends Controller
     }
 
     /** Serviços fixos + os cadastrados pelo formulário (guardados na sessão). */
+       /** Serviços fixos + os cadastrados pelo formulário (guardados na sessão como arrays). */
     private function todosServicos(): array
     {
-        return array_merge($this->listarServicos(), session('cadastrados', []));
+        $cadastrados = array_map(
+            fn (array $dados) => Servico::deArray($dados),
+            session('cadastrados', [])
+        );
+
+        return array_merge($this->listarServicos(), $cadastrados);
     }
 
     public function index()
@@ -63,7 +69,10 @@ class ServicoController extends Controller
         // cria um objeto da classe do trabalho de OO com os dados já validados
         $servico = new Servico($dados['descricao'], (float) $dados['horas'], (float) $dados['valor_hora']);
 
-        session()->push('cadastrados', $servico);
+                // o objeto valida as regras do domínio; na sessão guardamos só os dados
+        $servico = new Servico($dados['descricao'], (float) $dados['horas'], (float) $dados['valor_hora']);
+
+        session()->push('cadastrados', $servico->paraArray());
 
         return redirect()->route('servicos.index')
             ->with('sucesso', 'Serviço cadastrado!');

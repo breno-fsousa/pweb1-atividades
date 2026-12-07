@@ -326,3 +326,30 @@ Ele interrompe a execução do método e lança uma exceção HTTP de "não enco
 3. Caminho da URL até a view: ...
 
 O caminho, para GET /servicos/1: o navegador envia a requisição ao servidor (php artisan serve), que a entrega ao public/index.php (a porta de entrada do Laravel). O Laravel carrega o framework, consulta as rotas do web.php, encontra a que casa com /servicos/{id} e chama ServicoController@show com 1. O controller monta a lista de objetos, escolhe o item e devolve view('servicos.show', ...). O Blade monta o HTML (layout mais a view, chamando os getters do objeto) e o Laravel envia a resposta ao navegador.
+
+
+## Atividade 09
+
+
+### a) Campos vazios
+![Vazio](prints/a09-vazio.png)
+
+### b) Horas "abc"
+![Abc](prints/a09-abc.png)
+
+### c) Envio correto
+![Sucesso](prints/a09-sucesso.png)
+
+
+### Respostas
+1. Por que os campos continuam preenchidos e quem faz isso: ...
+
+Quando o $request->validate() encontra um erro, o próprio Laravel interrompe o método, redireciona o usuário de volta para o formulário e guarda na sessão, por uma requisição, os erros e os valores digitados. O old('descricao') na view lê esses valores guardados, e por isso o campo aparece preenchido. O @error mostra a mensagem do campo.
+
+2. Por que o store redireciona: ...
+
+Para evitar o reenvio do formulário. Se o store mostrasse uma página direto, a URL ficaria na resposta de um POST, e o F5 faria o navegador repetir o POST, cadastrando o mesmo serviço de novo (o navegador chega a perguntar se deseja reenviar o formulário). Com o redirect, o navegador termina numa página carregada por GET, e o F5 só recarrega a lista. É o padrão Post/Redirect/Get, e você viu o mesmo no index.php do trabalho de OO, que respondia 303 depois do POST.
+
+3. Os itens continuam depois de fechar o navegador? (o que testei e por quê): ...
+
+fechei o navegador e abri de novo, e depois abri uma janela anônima ou outro navegador.Os itens ficam na sessão do usuário, que é ligada ao cookie de sessão do navegador, tem tempo de vida limitado e não é compartilhada com outros navegadores ou usuários. A sessão não é um armazenamento permanente do sistema.
