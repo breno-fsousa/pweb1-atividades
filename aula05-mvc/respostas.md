@@ -353,3 +353,42 @@ Para evitar o reenvio do formulário. Se o store mostrasse uma página direto, a
 3. Os itens continuam depois de fechar o navegador? (o que testei e por quê): ...
 
 fechei o navegador e abri de novo, e depois abri uma janela anônima ou outro navegador.Os itens ficam na sessão do usuário, que é ligada ao cookie de sessão do navegador, tem tempo de vida limitado e não é compartilhada com outros navegadores ou usuários. A sessão não é um armazenamento permanente do sistema.
+
+## Atividade 10
+
+
+### php artisan route:list --name=ordens
+```
+PS C:\Users\breno\Documents\pweb1-atividades\aula05-mvc> php artisan route:list --name=ordens
+
+  GET|HEAD        ordens .................................................................................................... ordens.index › OrdemServicoController@index
+  POST            ordens .................................................................................................... ordens.store › OrdemServicoController@store
+  GET|HEAD        ordens/create ........................................................................................... ordens.create › OrdemServicoController@create
+  GET|HEAD        ordens/{orden} .............................................................................................. ordens.show › OrdemServicoController@show
+  PUT|PATCH       ordens/{orden} .......................................................................................... ordens.update › OrdemServicoController@update
+  DELETE          ordens/{orden} ........................................................................................ ordens.destroy › OrdemServicoController@destroy
+  GET|HEAD        ordens/{orden}/edit ......................................................................................... ordens.edit › OrdemServicoController@edit
+```
+
+Método do controller	Verbo HTTP	URI	Nome da rota	Para que serve
+index	GET|HEAD	ordens	ordens.index	lista todas as ordens de serviço
+create	GET|HEAD	ordens/create	ordens.create	mostra o formulário para abrir uma nova ordem
+store	POST	ordens	ordens.store	recebe os dados do formulário, valida e grava a ordem
+show	GET|HEAD	ordens/{ordem}	ordens.show	mostra os detalhes de uma ordem
+edit	GET|HEAD	ordens/{ordem}/edit	ordens.edit	mostra o formulário para editar uma ordem
+update	PUT|PATCH	ordens/{ordem}	ordens.update	recebe os dados editados e atualiza a ordem
+destroy	DELETE	ordens/{ordem}	ordens.destroy	exclui uma ordem
+
+
+### Respostas
+1. Como o Laravel sabe que é DELETE: ...
+
+Pelo @method('DELETE'), que coloca no formulário um campo escondido _method com o valor DELETE. O formulário é enviado como POST e o Laravel lê esse campo, tratando a requisição como DELETE na hora de escolher a rota. Esse truque se chama method spoofing.
+
+2. Status do curl -X DELETE e por quê: ...
+
+419, porque o curl não enviou o token CSRF, e a proteção (que vimos na Atividade 04) recusa qualquer requisição de escrita sem ele. Isso mostra também que o -X DELETE é um DELETE de verdade, sem o truque do _method, mas continua exigindo o token.
+
+3. Linhas de rota (09 x 10), vantagem e cuidado: ...
+
+Na Atividade 09, eu precisei escrever uma linha para cada ação, como `create`, `store`, `index` e `show`. Já nesta atividade, utilizei apenas uma linha com `Route::resource`, que registrou automaticamente as sete rotas. Achei essa forma mais prática, pois segue o padrão do Laravel, deixando as URLs, os verbos e os nomes organizados, além de reduzir a quantidade de código e a possibilidade de erros. Porém, percebi que ela também registra rotas que ainda não implementei, como `edit` e `update`. Caso eu não precise de todas, posso utilizar `->only([...])` para selecionar apenas as necessárias. Também conferi as rotas utilizando o comando `route:list`.
