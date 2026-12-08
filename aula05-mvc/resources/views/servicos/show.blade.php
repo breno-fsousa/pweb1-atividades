@@ -1,16 +1,30 @@
 @extends('layouts.app')
 
-@section('titulo', 'Serviço ' . $id)
+@section('titulo', 'Ordem ' . $ordem->getId())
 
 @section('conteudo')
-    <h1>Serviço nº {{ $id }}</h1>
+    <h1>Ordem nº {{ $ordem->getId() }}</h1>
 
-    <p><strong>Tipo:</strong> {{ $servico->getNomeTipo() }}</p>
-    <p><strong>Descrição:</strong> {{ $servico->getDescricao() }}</p>
-    <p><strong>Detalhes:</strong> {{ $servico->descricaoDetalhada() }}</p>
-    <p><strong>Horas de mão de obra:</strong> {{ number_format($servico->getHoras(), 1, ',', '.') }}</p>
-    <p><strong>Valor da hora:</strong> R$ {{ number_format($servico->getValorHora(), 2, ',', '.') }}</p>
-    <p><strong>Valor total:</strong> R$ {{ number_format($servico->calcularValor(), 2, ',', '.') }}</p>
+    <p><strong>Status:</strong> {{ $ordem->getStatusRotulo() }} · aberta em {{ $ordem->getDataAbertura() }}</p>
+    <p><strong>Cliente:</strong> {{ $ordem->getCliente()->getNome() }} ({{ $ordem->getCliente()->getTelefoneFormatado() }})</p>
+    <p><strong>Veículo:</strong> {{ $ordem->getVeiculo()->getPlaca() }} · {{ $ordem->getVeiculo()->getDescricao() }}</p>
 
-    <p><a href="{{ route('servicos.index') }}">Voltar para a lista</a></p>
+    <table>
+        <thead>
+            <tr><th>Tipo</th><th>O que será feito</th><th>Valor</th></tr>
+        </thead>
+        <tbody>
+            @foreach ($ordem->getServicos() as $servico)
+                <tr>
+                    <td>{{ $servico->getNomeTipo() }}</td>
+                    <td>{{ $servico->descricaoDetalhada() }}</td>
+                    <td>R$ {{ number_format($servico->calcularValor(), 2, ',', '.') }}</td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+
+    <p><strong>Total:</strong> R$ {{ number_format($ordem->calcularTotal(), 2, ',', '.') }}</p>
+
+    <p><a href="{{ route('ordens.index') }}">Voltar para a lista</a></p>
 @endsection

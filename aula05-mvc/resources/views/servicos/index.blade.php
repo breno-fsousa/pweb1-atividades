@@ -1,36 +1,41 @@
 @extends('layouts.app')
 
-@section('titulo', 'Serviços')
+@section('titulo', 'Ordens de serviço')
 
 @section('conteudo')
-    <h1>Serviços</h1>
-
-    <p><a href="{{ route('servicos.create') }}">Cadastrar novo serviço</a></p>
+    <h1>Ordens de serviço</h1>
+    <p><a href="{{ route('ordens.create') }}">Abrir nova ordem</a></p>
 
     <table>
         <thead>
             <tr>
                 <th>Nº</th>
-                <th>Tipo</th>
-                <th>O que será feito</th>
-                <th>Valor</th>
+                <th>Cliente</th>
+                <th>Veículo</th>
+                <th>Total</th>
+                <th>Status</th>
                 <th></th>
             </tr>
         </thead>
         <tbody>
-            @forelse ($servicos as $indice => $servico)
+            @forelse ($ordens as $indice => $ordem)
                 <tr>
-                    <td>{{ $indice + 1 }}</td>
-                    <td>{{ $servico->getNomeTipo() }}</td>
-                    <td>{{ $servico->descricaoDetalhada() }}</td>
+                    <td>{{ $ordem->getId() }}</td>
+                    <td>{{ $ordem->getCliente()->getNome() }}</td>
+                    <td>{{ $ordem->getVeiculo()->getPlaca() }} · {{ $ordem->getVeiculo()->getDescricao() }}</td>
+                    <td>R$ {{ number_format($ordem->calcularTotal(), 2, ',', '.') }}</td>
+                    <td>{{ $ordem->getStatusRotulo() }}</td>
                     <td>
-                        R$ {{ number_format($servico->calcularValor(), 2, ',', '.') }}
-                        @if ($servico->calcularValor() > 300) (Destaque) @endif
+                        <a href="{{ route('ordens.show', $indice) }}">Detalhes</a>
+                        <form method="POST" action="{{ route('ordens.destroy', $indice) }}" style="display:inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Excluir</button>
+                        </form>
                     </td>
-                    <td><a href="{{ route('servicos.show', $indice + 1) }}">Detalhes</a></td>
                 </tr>
             @empty
-                <tr><td colspan="5">Nenhum serviço cadastrado.</td></tr>
+                <tr><td colspan="6">Nenhuma ordem de serviço aberta.</td></tr>
             @endforelse
         </tbody>
     </table>
