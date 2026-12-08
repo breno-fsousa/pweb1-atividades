@@ -3,18 +3,72 @@
 Nome: Breno França de Sousa
 Tema: 12 - Oficina Mecânica (MotorPrime)
 
-> Os textos marcados como **rascunho** são pontos de partida. Reescreva com as suas palavras e confira com o que apareceu no seu terminal. Os blocos `(cole aqui)` precisam da saída real do seu computador.
-
 ## R02: Classes do domínio
 
 ### Saída do tinker
 ```
-(cole aqui a saída do terminal)
+PS C:\Users\breno\Documents\pweb1-atividades\sabado-letivo> php artisan tinker
+Psy Shell v0.12.24 (PHP 8.4.25 — cli) by Justin Hileman
+New PHP manual is available (latest: 3.1.4). Update with `doc --update-manual`
+> $r = new App\Domain\Oficina\Revisao('Revisão básica', 90.0, 40000);                                                                                                      
+
+= App\Domain\Oficina\Revisao {#7455}
+
+> $r->calcularValor(2);                                                                                                                                                    
+
+= 330.0
+
+> $t = new App\Domain\Oficina\TrocaOleo('Óleo 5W30', 90.0, 4.0);                                                                                                           
+
+= App\Domain\Oficina\TrocaOleo {#7453}
+
+> $t->calcularValor(2);                                                                                                                                                    
+
+= 395.0
+
+> $f = new App\Domain\Oficina\Funilaria('Porta e paralama', 90.0, 2);                                                                                                      
+
+= App\Domain\Oficina\Funilaria {#7487}
+
+> $f->calcularValor(2);                                                                                                                                                    
+
+= 880.0
+
+> $f->paraArray();                                                                                                                                                         
+
+= [
+    "descricao" => "Porta e paralama",
+    "tipo" => "funilaria",
+    "valor_hora" => 90.0,
+    "valor_2h" => 880.0,
+    "paineis" => 2,
+  ]
+
+> new App\Domain\Oficina\Funilaria('Porta', 90.0, 0);                                                                                                                      
+
+   InvalidArgumentException  A funilaria deve atender de 1 a 8 painéis.
+
+> exit                
 ```
 
-a) Saída colada acima.
-b) Tabela de classes preenchida no README.md: sim
-c) **Rascunho:** O Laravel usa o autoload PSR-4 do Composer, que liga o prefixo `App\` à pasta `app/`. Para carregar `App\Domain\Oficina\Servico`, ele procura o arquivo `app/Domain/Oficina/Servico.php`. Por isso a pasta precisa ser igual ao namespace e o arquivo igual ao nome da classe, inclusive nas maiúsculas. Se não forem, dá o erro `Class "..." not found`.
+a)Cole a saída do seu tinker, com um objeto de cada lha, o método polimórco e a
+exceção.
+
+b) Complete a tabela de classes do README.md (classe, é mãe ou lha, o que o método
+polimórco faz nela).
+
+Classe	Mãe ou filha	O que o calcularValor() faz nela
+Servico	mãe (abstrata)	declara o método abstrato e oferece a mão de obra (horas × valor da hora)
+Revisao	filha	mão de obra + taxa fixa de checklist (R$ 150)
+TrocaOleo	filha	mão de obra + filtro (R$ 35) + litros × R$ 45
+Funilaria	filha	mão de obra + painéis × R$ 350
+
+c) Por que o nome do arquivo precisa ser igual ao nome da classe, e a pasta igual ao
+namespace?
+
+o Laravel usa o autoload PSR-4 do Composer, que liga App\ à pasta app/. Para achar a classe App\Domain\Oficina\Servico, ele procura o arquivo app/Domain/Oficina/Servico.php. Se o arquivo ou a pasta tiverem outro nome, não encontra.
+
+
 
 ## R03: Rotas rápidas
 
