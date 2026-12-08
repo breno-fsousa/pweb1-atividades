@@ -3,6 +3,13 @@
 use App\Domain\Oficina\Revisao;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/', function () {
+    return view('inicio', [
+        'sistema' => 'MotorPrime',
+        'tema' => 'Tema 12: gestão de ordens de serviço da oficina mecânica',
+    ]);
+})->name('inicio');
+
 Route::get('/sobre', function () {
     return 'MotorPrime: sistema de ordens de serviço de uma oficina mecânica';
 });

@@ -115,8 +115,13 @@ a rota com a closure faz o papel de controller, a classe Revisao é o model (a r
 
 ## R04: Layout, menu e página inicial
 
-a) **Rascunho:** Três arquivos: `resources/views/inicio.blade.php`, `resources/views/layouts/app.blade.php` (pelo `@extends`) e `resources/views/partials/menu.blade.php` (pelo `@include`).
-b) **Rascunho:** `route('inicio')` usa o nome da rota, então, se a URL mudar, o link se atualiza sozinho. Com `href="/"` escrito à mão, o link quebraria.
+a) Quais três arquivos o Blade juntou para montar a página inicial?
+
+inicio.blade.php, layouts/app.blade.php e partials/menu.blade.php.
+
+b) Por que os links do menu usam route('inicio') e não href="/"?
+
+route('inicio') usa o nome da rota, então, se a URL mudar, o link se atualiza sozinho. Com href="/" escrito à mão, o link quebraria.
 
 ## R05: A lista pelo controller
 
