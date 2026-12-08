@@ -72,14 +72,46 @@ o Laravel usa o autoload PSR-4 do Composer, que liga App\ à pasta app/. Para ac
 
 ## R03: Rotas rápidas
 
-### Saídas
-```
-(cole aqui o curl.exe -i de /status, /manutencao e /inicio)
-```
 
-a) Content-Type do /status: _(copie do seu curl; o esperado é `application/json`)_ — Location do /inicio: _(copie do seu curl; o esperado é o endereço da raiz, com status 302)_
-b) **Rascunho:** O status é 404. A restrição `->where('quantidade', ...)` é conferida pelo roteador antes de executar a função. Como `abc` não casa com a expressão, nenhuma rota atendeu e a closure nem chegou a rodar.
-c) **Rascunho:** A closure faz o papel de controller (recebe a requisição, usa o domínio e devolve a resposta). A classe do domínio (`Revisao`) é o model, onde está a regra de negócio e o cálculo. A resposta em texto faz o papel da view, porque ainda não há Blade nessa rota.
+a) Cole o curl.exe -i de /status, /manutencao e /inicio. Destaque o Content-Type
+do /status e a linha Location do /inicio.
+
+PS C:\Users\breno\Documents\pweb1-atividades\sabado-letivo> curl.exe -i http://127.0.0.1:8000/status
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Tue, 08 Dec 2026 17:58:06 GMT
+Content-Type: application/json
+
+PS C:\Users\breno\Documents\pweb1-atividades\sabado-letivo> curl.exe -i http://127.0.0.1:8000/manutencao
+HTTP/1.1 503 Service Unavailable
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Tue, 08 Dec 2026 17:58:37 GMT
+Content-Type: text/html; charset=utf-8
+
+PS C:\Users\breno\Documents\pweb1-atividades\sabado-letivo> curl.exe -i http://127.0.0.1:8000/inicio
+HTTP/1.1 302 Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Tue, 08 Dec 2026 17:58:56 GMT
+Location: /
+Content-Type: text/html; charset=utf-8
+
+b) Acesse /simular/abc. Qual o status? Por que a closure nem chegou a rodar?
+
+404 Not Found. A restrição where é conferida pelo roteador antes de executar a função. Como abc não casa com a expressão, nenhuma rota casou, e a closure nunca rodou.
+
+c) Em /simular, quais partes do MVC participaram? A classe do domínio é qual parte?
+
+a rota com a closure faz o papel de controller, a classe Revisao é o model (a regra de negócio), e a resposta em texto faz o papel da view (ainda não há Blade).
+
 
 ## R04: Layout, menu e página inicial
 
