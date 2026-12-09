@@ -170,13 +170,23 @@ Content-Type: text/html; charset=utf-8
 
 ## R07: JSON pelo controller
 
-### Saídas
-```
-(cole aqui o curl.exe -i de /servicos/json)
-```
 
-a) Saída colada acima.
-b) **Rascunho:** Sem o `paraArray()`, cada item sai como `{}` (vazio). O `json_encode` só enxerga atributos `public`, e os atributos das minhas classes são `private`. O `paraArray()` monta um array com os dados, que o `json_encode` consegue transformar.
+a) Cole o curl.exe -i de /produtos/json.
+
+PS C:\Users\breno\Documents\pweb1-atividades\sabado-letivo> curl.exe -i http://127.0.0.1:8000/servicos/json
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Wed, 09 Dec 2026 00:39:35 GMT
+Content-Type: application/json
+
+b) Teste devolver response()->json($this->itens()), sem o paraArray(). O que
+aparece no JSON? Por quê? (Pista: os atributos são private.) Depois, volte com
+o paraArray().
+
+o JSON sai com um {} vazio por item, porque o json_encode só enxerga atributos public, e os seus são private. O paraArray() monta um array com os dados, que o json_encode consegue transformar.
 
 ## R08: Formulário de cadastro
 

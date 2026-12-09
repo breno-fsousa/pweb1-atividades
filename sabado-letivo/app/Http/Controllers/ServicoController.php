@@ -38,6 +38,13 @@ class ServicoController extends Controller
         return array_merge($fixos, $cadastrados);
     }
 
+        public function json()
+    {
+        $dados = array_map(fn ($servico) => $servico->paraArray(), $this->itens());
+
+        return response()->json($dados);
+    }
+
     public function index()
     {
         return view('servicos.index', ['servicos' => $this->itens()]);
