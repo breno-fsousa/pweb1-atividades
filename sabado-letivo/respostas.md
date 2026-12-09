@@ -138,11 +138,35 @@ O caminho: GET /servicos → routes/web.php → ServicoController@index → iten
 
 ### Saídas
 ```
-(cole aqui o curl.exe -i de /servicos/99 e /qualquer-coisa: primeira linha e Content-Type)
+PS C:\Users\breno\Documents\pweb1-atividades\sabado-letivo> curl.exe -i http://127.0.0.1:8000/servicos/99
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+date: Wed, 09 Dec 2026 00:20:24 GMT
+Content-Type: text/html; charset=utf-8
+
+PS C:\Users\breno\Documents\pweb1-atividades\sabado-letivo> curl.exe -i http://127.0.0.1:8000/qualquer-coisa
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Wed, 09 Dec 2026 00:20:42 GMT
+Content-Type: text/html; charset=utf-8
+
 ```
 
-a) **Rascunho:** Em `/servicos/99` a rota casa, o `show` roda e o `abort(404)` gera a página de erro padrão do Laravel. Em `/qualquer-coisa` nenhuma rota casa, e quem responde é o `Route::fallback`, com a view `nao-encontrada` que eu criei.
-b) Saídas coladas acima.
+a) Acesse /produtos/99 e /qualquer-coisa. As duas dão 404, mas aparecem páginas
+diferentes. Quem respondeu em cada caso?
+
+Em /servicos/99 a rota casa, o show roda e o abort(404) gera a página de erro padrão do Laravel. Em /qualquer-coisa nenhuma rota casa, e quem responde é o Route::fallback, com a sua view nao-encontrada.
+
+b) Cole o curl.exe -i das duas (só a primeira linha e o Content-Type).
+
+Content-Type: text/html; charset=utf-8
+Content-Type: text/html; charset=utf-8
 
 ## R07: JSON pelo controller
 

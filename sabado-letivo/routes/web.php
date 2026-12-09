@@ -36,3 +36,12 @@ Route::get('/manutencao', function () {
 });
 
 Route::get('/servicos', [ServicoController::class, 'index'])->name('servicos.index');
+
+Route::get('/servicos/{indice}', [ServicoController::class, 'show'])
+    ->whereNumber('indice')
+    ->name('servicos.show');
+
+// sempre por último
+Route::fallback(function () {
+    return response()->view('nao-encontrada', [], 404);
+});

@@ -42,4 +42,18 @@ class ServicoController extends Controller
     {
         return view('servicos.index', ['servicos' => $this->itens()]);
     }
+
+        public function show(int $indice)
+    {
+        $itens = $this->itens();
+
+        if (!isset($itens[$indice])) {
+            abort(404);
+        }
+
+        return view('servicos.show', [
+            'indice' => $indice,
+            'servico' => $itens[$indice],
+        ]);
+    }
 }
