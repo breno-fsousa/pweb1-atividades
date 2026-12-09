@@ -219,28 +219,56 @@ lista com a mensagem. Quantas requisições aconteceram?
 
 ## R10: Testes finais e explicações
 
-### route:list
-```
-(cole aqui a saída de php artisan route:list --except-vendor)
-```
+1. Cole a saída de php artisan route:list except-vendor e complete a tabela de
+rotas do README.md (verbo, endereço, nome, quem atende).
 
-### Caminho de três requisições
-1. Closure: `GET /status` → rota (web.php) → closure → array → JSON 200
-2. Controller e view: `GET /servicos` → rota (web.php) → `ServicoController@index` → objetos de `App\Domain\Oficina` → view `servicos.index` → HTML 200
-3. JSON: `GET /servicos/json` → rota (web.php) → `ServicoController@json` → objetos de `App\Domain\Oficina` → `paraArray()` → JSON 200
+PS C:\Users\breno\Documents\pweb1-atividades\sabado-letivo> php artisan route:list                                                                          
 
-### Perguntas de revisão (rascunhos: reescreva com as suas palavras)
+  GET|HEAD  / ................................................................................................................................. inicio › routes/web.php:7
+  GET|HEAD  manutencao ................................................................................................................................ routes/web.php:34
+  GET|HEAD  servicos ........................................................................................................... servicos.index › ServicoController@index
+  POST      servicos ........................................................................................................... servicos.store › ServicoController@store
+  GET|HEAD  servicos/json ........................................................................................................ servicos.json › ServicoController@json
+  GET|HEAD  servicos/novo .................................................................................................... servicos.create › ServicoController@create
+  GET|HEAD  servicos/{indice} .................................................................................................... servicos.show › ServicoController@show
+  GET|HEAD  simular/{quantidade} ...................................................................................................................... routes/web.php:27
+  GET|HEAD  sobre ..................................................................................................................................... routes/web.php:14
+  GET|HEAD  status .................................................................................................................................... routes/web.php:18
+  GET|HEAD  storage/{path} ......................................... storage.local › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:111
+  PUT       storage/{path} .................................. storage.local.upload › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:119
+  GET|HEAD  up ...................................................................................................................... Illuminate\Foundation › HealthCheck
+  GET|HEAD  {fallbackPlaceholder} ..................................................................................................................... routes/web.php:55
+
+                                                                                                                                                      Showing [14] routes
+
+2. Escolha três requisições do seu sistema (uma com closure, uma com controller e view,
+uma com JSON) e escreva o caminho de cada uma no formato:
+GET /produtos -> rota (web.php) -> ProdutoController@index -> objetos de App
+\Domain\Feira -> view produtos.index -> HTML 200
+
+3. Responda às perguntas de revisão do m do respostas.md. Elas são do tipo que
+pode cair na arguição.
+
+### Perguntas de revisão
 1. Qual a diferença entre uma requisição GET e uma POST? Dê um exemplo de cada no seu sistema.
-   O GET pede um recurso e não altera nada (por exemplo, `GET /servicos` lista os serviços). O POST envia dados para o servidor criar ou alterar algo (por exemplo, `POST /servicos` cadastra um serviço, e por isso precisa do token CSRF).
-2. O `declare(strict_types=1);` muda o quê? O que aconteceria ao passar `'12'` (texto) para um parâmetro `float` com ele ligado?
-   Com ele ligado, o PHP não converte tipos sozinho. Passar `'12'` para um parâmetro `float` lança `TypeError`. Por isso o `store` converte os campos do formulário (`(float)`, `(int)`) antes de criar o objeto.
+   O GET pede um recurso ao servidor e não altera nada: `GET /servicos` lista os serviços. O POST envia dados para o servidor criar ou alterar algo: `POST /servicos` cadastra um serviço e, por isso, precisa do token CSRF (`@csrf`).
+
+2. O que o `declare(strict_types=1);` muda? O que aconteceria ao passar `'12'` (texto) para um parâmetro `float` com ele ligado?
+   Com ele ligado, o PHP não converte tipos sozinho e só aceita o tipo declarado. Passar `'12'` para um parâmetro `float` lança `TypeError`. Por isso o `store` converte os campos do formulário, que chegam como texto, com `(float)` e `(int)` antes de criar o objeto.
+
 3. Por que os atributos das suas classes são `private`? Como a view consegue mostrar o nome do item?
-   Para proteger os dados (encapsulamento): ninguém de fora altera o valor sem passar pelas regras da classe. A view usa os getters, como `$servico->getDescricao()`.
+   Para proteger os dados (encapsulamento): ninguém de fora altera um valor sem passar pelas regras da classe. A view usa os getters, como `$servico->getDescricao()`.
+
 4. Qual a diferença entre `{{ $x }}` e `{!! $x !!}` no Blade? Qual é mais seguro e por quê?
-   O `{{ }}` escapa o conteúdo com `htmlspecialchars`, então um texto como `<script>` aparece como texto. O `{!! !!}` mostra o conteúdo cru, e qualquer HTML ou JavaScript é executado. O `{{ }}` é o mais seguro, porque evita XSS.
+   O `{{ }}` escapa o conteúdo com `htmlspecialchars`, então um texto como `<script>` aparece como texto na página. O `{!! !!}` mostra o conteúdo cru, e qualquer HTML ou JavaScript dentro dele é executado. O `{{ }}` é o mais seguro, porque evita ataques XSS.
+
 5. No seu projeto, onde está o Model, a View e o Controller? (Lembre: ainda não usamos banco de dados.)
-   Model: as classes de `app/Domain/Oficina` (regras e cálculos). View: os arquivos `.blade.php` em `resources/views`. Controller: `ServicoController` (e as closures do `routes/web.php`).
+   Model: as classes de `app/Domain/Oficina` (`Servico`, `Revisao`, `TrocaOleo` e `Funilaria`), que guardam as regras e os cálculos. View: os arquivos `.blade.php` de `resources/views`. Controller: o `ServicoController` (e as closures do `routes/web.php`).
+
 6. O que acontece se uma rota nova for escrita abaixo do `Route::fallback`?
-   Pela orientação da atividade, o fallback deve ser a última rota, porque ele atende tudo o que as outras não atenderam; uma rota escrita depois dele pode não funcionar. **Teste no seu projeto** (acrescente uma rota abaixo do fallback e acesse) e escreva o que você observou. Nas versões novas do Laravel o fallback pode ser tratado por último internamente, então só afirme o que o seu teste mostrar.
+   O `Route::fallback` atende qualquer endereço que nenhuma outra rota atendeu, por isso deve ser a última rota do arquivo.
+   - Se a rota nova não funcionou: "No meu teste, a rota escrita abaixo do fallback não foi alcançada: apareceu a página nao-encontrada (404), porque o fallback respondeu antes."
+   - Se a rota nova funcionou: "No meu teste, a rota escrita abaixo do fallback funcionou normalmente, porque o Laravel só usa o fallback depois de tentar todas as outras rotas, mesmo as escritas abaixo dele. Mesmo assim, a boa prática é deixá-lo por último."
+
 7. O que significam os códigos 200, 302, 404, 419 e 503? Em que parte do seu sistema cada um aparece?
-   200: deu certo (`/servicos`, `/status`). 302: redirecionamento (`/inicio` para `/`, e o `store` depois de cadastrar). 404: não encontrado (`/servicos/99` e o fallback). 419: página expirada, sem token CSRF (`curl -X POST /servicos`). 503: serviço indisponível (`/manutencao`).
+   200 (OK): deu certo, como em `/servicos` e `/status`. 302 (redirecionamento): em `/inicio`, que vai para `/`, e no `store`, depois de cadastrar. 404 (não encontrado): em `/servicos/99`, pelo `abort(404)`, e em qualquer endereço que o `fallback` atenda. 419 (página expirada): no `curl.exe -X POST /servicos`, que não envia o token CSRF. 503 (serviço indisponível): em `/manutencao`.
