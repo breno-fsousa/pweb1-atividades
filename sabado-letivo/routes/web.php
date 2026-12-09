@@ -43,6 +43,14 @@ Route::get('/servicos/{indice}', [ServicoController::class, 'show'])
 
 Route::get('/servicos/json', [ServicoController::class, 'json'])->name('servicos.json');
 
+Route::get('/servicos', [ServicoController::class, 'index'])->name('servicos.index');
+Route::get('/servicos/json', [ServicoController::class, 'json'])->name('servicos.json');
+Route::get('/servicos/novo', [ServicoController::class, 'create'])->name('servicos.create');
+Route::post('/servicos', [ServicoController::class, 'store'])->name('servicos.store');
+Route::get('/servicos/{indice}', [ServicoController::class, 'show'])
+    ->whereNumber('indice')
+    ->name('servicos.show');
+
 // sempre por último
 Route::fallback(function () {
     return response()->view('nao-encontrada', [], 404);

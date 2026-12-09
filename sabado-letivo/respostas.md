@@ -191,22 +191,31 @@ o JSON sai com um {} vazio por item, porque o json_encode só enxerga atributos 
 ## R08: Formulário de cadastro
 
 a) Testes (escreva o que apareceu na tela):
-1. Enviar vazio: _(o que apareceu; esperado: mensagens de campo obrigatório)_
-2. Valor da hora `abc`: _(o que apareceu; esperado: erro dizendo que precisa ser número)_
-3. Valor da hora `0`: _(o que apareceu; esperado: mensagem da minha classe no topo do formulário)_
-4. Cadastro certo: _(o que apareceu; esperado: volta à lista, com a mensagem de sucesso e o item novo)_
+1. Enviar vazio: The descricao field is required.
+2. Valor da hora `abc`:The valor hora field must be a number.
+3. Valor da hora `0`: O valor da hora deve ser maior que zero.
+4. Cadastro certo: teste b cadastrado!
 
-b) **Rascunho:** Quem recusou foi a minha classe (`Servico`), porque o `validate` só exige que o valor seja um número. A mensagem chegou à tela assim: o `catch` chama `back()->withErrors([...])->withInput()`, que guarda o erro e os dados digitados na sessão por uma requisição, e o `@error('regra')` na view mostra o texto.
+b) No teste (3), quem recusou: o validate ou a sua classe? Como a mensagem chegou até
+a tela?
 
-c)
-```
-(cole aqui a primeira linha do curl.exe -i -X POST)
-```
-**Rascunho:** O status é 419 (Page Expired) porque o `curl` não envia o token CSRF. A proteção recusa a requisição de escrita antes de a rota rodar.
+No teste 3, quem recusou foi a classe (Servico::__construct), porque o validate só exige que seja número. A mensagem chegou à tela assim: o catch chama back()->withErrors(...)->withInput(), que guarda erro e dados na sessão por uma requisição, e o @error('regra') na view mostra o texto.
 
-d) **Rascunho:** Com a sessão gravada em JSON (confira o `serialization` do `config/session.php` e a versão com `php artisan --version`), um objeto com atributos `private` se perderia. Por isso a sessão guarda o array `$dados`, e o `criar()` remonta o objeto a cada requisição.
+c) Envie com curl.exe -i -X POST http://127.0.0.1:8000/produtos e cole a primeira
+linha. Por que o status é 419?
 
-e) **Rascunho (confira contando no seu navegador):** Clique em Cadastrar → `POST /servicos` → o `store` valida, cria o objeto, guarda os dados na sessão e responde com redirecionamento 302 → o navegador faz `GET /servicos` → a lista aparece com a mensagem de sucesso. São 2 requisições de página (o navegador ainda faz pedidos extras, como o do CSS).
+Primeira linha do curl: 419. O curl não envia o token CSRF, então a proteção recusa antes de a rota rodar. Lembre que, no navegador do Laravel 13, a requisição da mesma origem pode passar mesmo sem o @csrf.
+
+d) Por que a sessão guarda o array $dados e não o objeto $produto? (Conra o
+'serialization' no seu config/session.php e a versão do seu Laravel com php
+artisan version.)
+
+Com sessão em JSON, um objeto com atributos private se perderia ao ser gravado. Por isso a sessão guarda o array $dados, e o criar() remonta o objeto a cada requisição.
+
+e) Descreva, em texto, o caminho completo do teste (4), do clique em Cadastrar até a
+lista com a mensagem. Quantas requisições aconteceram?
+
+ clique em Cadastrar → POST /servicos → o store valida, cria o objeto, grava na sessão e responde com redirecionamento (302) → o navegador faz GET /servicos → a lista aparece com a mensagem de sucesso. São 2 requisições de página (o navegador ainda faz pedidos extras, como o do CSS).
 
 ## R10: Testes finais e explicações
 
