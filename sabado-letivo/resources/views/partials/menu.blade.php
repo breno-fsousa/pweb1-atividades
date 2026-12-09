@@ -2,5 +2,6 @@
     <a class="marca" href="{{ route('inicio') }}">MotorPrime</a>
     <nav>
         <a href="{{ route('inicio') }}">Início</a>
+        <a href="{{ route('servicos.index') }}">Serviços</a>
     </nav>
 </header>

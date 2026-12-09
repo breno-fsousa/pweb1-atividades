@@ -2,6 +2,7 @@
 
 use App\Domain\Oficina\Revisao;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ServicoController;
 
 Route::get('/', function () {
     return view('inicio', [
@@ -34,4 +35,4 @@ Route::get('/manutencao', function () {
     return response('Sistema em manutenção', 503);
 });
 
-Route::redirect('/inicio', '/');
+Route::get('/servicos', [ServicoController::class, 'index'])->name('servicos.index');

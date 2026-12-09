@@ -125,8 +125,14 @@ route('inicio') usa o nome da rota, então, se a URL mudar, o link se atualiza s
 
 ## R05: A lista pelo controller
 
-a) **Rascunho:** A linha `$servico->calcularValor(2)` é a mesma para todos os itens, mas cada objeto executa o `calcularValor` da sua própria classe: a revisão soma a taxa de checklist, a troca de óleo soma filtro e litros e a funilaria soma os painéis. Isso é polimorfismo: o mesmo método, vários comportamentos, e quem decide qual roda é o objeto.
-b) **Rascunho:** `GET /servicos` → `routes/web.php` → `ServicoController@index` → `itens()` cria os objetos de `App\Domain\Oficina` (aqui entra a classe do domínio) → view `servicos.index` → HTML 200.
+a) Na view, a mesma linha $produto->calcularPreco(2) dá resultados calculados de
+formas diferentes. Explique por quê, usando a palavra polimorsmo.
+
+A linha $servico->calcularValor(2) é igual para todos, mas cada objeto roda o calcularValor da própria classe (revisão soma a taxa, troca de óleo soma filtro e litros, funilaria soma painéis). Isso é o polimorfismo: o mesmo método, vários comportamentos, e quem decide é o objeto.
+
+b) Qual o caminho da requisição de GET /produtos? Onde entra a classe do domínio?
+
+O caminho: GET /servicos → routes/web.php → ServicoController@index → itens() cria os objetos de App\Domain\Oficina (aqui entra o domínio) → view servicos.index → HTML 200.
 
 ## R06: Detalhe, abort(404) e fallback
 
