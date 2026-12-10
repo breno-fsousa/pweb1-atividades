@@ -22,3 +22,86 @@ b) Total de rotas: ... 14 rotas
 
 c) (o que precisei terminar do sábado, ou "nada")
 Nada
+
+## Tarefa 02
+
+a) As quatro saídas:
+
+### --method=POST
+```
+PS C:\Users\breno\Documents\pweb1-atividades\revisao-laravel-tema> php artisan route:list --except-vendor --method=POST
+
+  POST       servicos .......................................................................................................... servicos.store › ServicoController@store
+
+                                                                                                                                                       Showing [1] routes
+```
+
+### --name=servicos
+```
+PS C:\Users\breno\Documents\pweb1-atividades\revisao-laravel-tema> php artisan route:list --except-vendor --name=servicos
+
+  GET|HEAD   servicos .......................................................................................................... servicos.index › ServicoController@index
+  POST       servicos .......................................................................................................... servicos.store › ServicoController@store
+  GET|HEAD   servicos/json ....................................................................................................... servicos.json › ServicoController@json
+  GET|HEAD   servicos/novo ................................................................................................... servicos.create › ServicoController@create
+  GET|HEAD   servicos/{indice} ................................................................................................... servicos.show › ServicoController@show
+
+                                                                                                                                                       Showing [5] routes
+```
+
+### --path=servicos
+```
+PS C:\Users\breno\Documents\pweb1-atividades\revisao-laravel-tema> php artisan route:list --except-vendor --path=servicos
+
+  GET|HEAD   servicos .......................................................................................................... servicos.index › ServicoController@index
+  POST       servicos .......................................................................................................... servicos.store › ServicoController@store
+  GET|HEAD   servicos/json ....................................................................................................... servicos.json › ServicoController@json
+  GET|HEAD   servicos/novo ................................................................................................... servicos.create › ServicoController@create
+  GET|HEAD   servicos/{indice} ................................................................................................... servicos.show › ServicoController@show
+
+                                                                                                                                                       Showing [5] routes
+```
+
+### -v
+```
+PS C:\Users\breno\Documents\pweb1-atividades\revisao-laravel-tema> php artisan route:list --except-vendor -v
+
+  GET|HEAD   / ................................................................................................................................ inicio › routes/web.php:7
+             ⇂ web
+  GET|HEAD   manutencao ............................................................................................................................... routes/web.php:34
+             ⇂ web
+  GET|HEAD   servicos .......................................................................................................... servicos.index › ServicoController@index
+             ⇂ web
+  POST       servicos .......................................................................................................... servicos.store › ServicoController@store
+             ⇂ web
+  GET|HEAD   servicos/json ....................................................................................................... servicos.json › ServicoController@json
+             ⇂ web
+  GET|HEAD   servicos/novo ................................................................................................... servicos.create › ServicoController@create
+             ⇂ web
+  GET|HEAD   servicos/{indice} ................................................................................................... servicos.show › ServicoController@show
+             ⇂ web
+  GET|HEAD   simular/{quantidade} ..................................................................................................................... routes/web.php:27
+             ⇂ web
+  GET|HEAD   sobre .................................................................................................................................... routes/web.php:14
+             ⇂ web
+  GET|HEAD   status ................................................................................................................................... routes/web.php:18
+             ⇂ web
+  GET|HEAD   {fallbackPlaceholder} .................................................................................................................... routes/web.php:55
+             ⇂ web
+
+                                                                                                                                                      Showing [11] routes
+```
+
+b) Diferença entre --name e --path (com exemplo da minha saída):
+(responda aqui, colando a saída de --name=inicio e --path=inicio)
+
+O --name filtra pelo nome da rota (o que você escreveu em ->name(...)). O --path filtra pelo endereço (a URI). No filtro servicos os dois deram o mesmo resultado, porque o nome e o endereço têm a mesma palavra.
+
+c) Middleware no -v e três coisas que dependem dele:
+(responda aqui)
+
+Aparece o middleware web, o grupo que o Laravel aplica a todas as rotas do routes/web.php. Dentro dele estão a sessão, a proteção CSRF e a criptografia dos cookies. Três coisas do sábado que dependem deles:
+
+A sessão do cadastro (R08): o session()->push('servicos', ...) guardava os serviços entre as requisições. Depende do middleware de sessão.
+O @csrf e o erro 419: o formulário e o curl -X POST passam pela proteção CSRF, que é um middleware do grupo.
+As mensagens de validação (@error, old() e back()->withErrors(...)): os erros e os dados digitados viajam pela sessão e são compartilhados com a view por um middleware do grupo. Os cookies laravel-session e XSRF-TOKEN no curl.exe -i também dele.
