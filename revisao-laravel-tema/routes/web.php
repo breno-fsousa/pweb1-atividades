@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ServicoController;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PaginaController;
+use App\Http\Controllers\AdminController;
 
 Route::get('/status', function () {
     return [
@@ -43,6 +44,14 @@ Route::controller(PaginaController::class)->group(function () {
 Route::any('/eco', function (Request $request) {
     return ['verbo' => $request->method(), 'dados' => $request->all()];
 });
+
+Route::prefix('admin')->name('admin.')
+    ->controller(AdminController::class)
+    ->group(function () {
+        Route::get('/', 'painel')->name('painel');
+        Route::post('/limpar', 'limpar')->name('limpar');
+        Route::view('/ajuda', 'admin.ajuda')->name('ajuda');
+    });
 
 // sempre por último
 Route::fallback(function () {

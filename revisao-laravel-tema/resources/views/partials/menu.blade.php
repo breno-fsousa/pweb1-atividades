@@ -6,5 +6,6 @@
         <a href="{{ route('servicos.create') }}">Cadastrar</a>
         <a href="{{ route('sobre') }}">Sobre</a>
         <a href="{{ route('contato') }}">Contato</a>
+        <a href="{{ route('admin.painel') }}">Painel</a>
     </nav>
 </header>
