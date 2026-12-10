@@ -7,6 +7,7 @@ use App\Http\Controllers\ServicoController;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PaginaController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\MecanicoController;
 
 
 Route::get('/status', function () {
@@ -55,6 +56,10 @@ Route::permanentRedirect('/servicos/novo', '/servicos/create');
 Route::resource('servicos', ServicoController::class)
     ->only(['index', 'create', 'store', 'show'])
     ->parameters(['servicos' => 'indice']);
+
+Route::resource('mecanicos', MecanicoController::class)
+    ->except(['create', 'store', 'edit', 'update', 'destroy'])
+    ->parameters(['mecanicos' => 'indice']);
 
 // sempre por último
 Route::fallback(function () {
