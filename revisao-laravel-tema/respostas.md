@@ -152,3 +152,52 @@ c) (por que o DELETE e o POST deram códigos diferentes)
 
 No /contato, a rota só aceita GET e POST. O DELETE não casa com nenhuma rota que aceite esse verbo, e o Laravel responde 405 (Method Not Allowed) já no roteamento, sem executar nenhum middleware. O POST casa com a rota, então o Laravel executa os middlewares e a proteção CSRF o recusa com 419, porque o curl não manda o token. Os dois são erros diferentes: o 405 é "esse verbo não existe nesse endereço" e o 419 é "o verbo existe, mas a requisição não tem o token".
 
+## Tarefa 05
+
+a) Resultados:
+```
+PS C:\Users\breno\Documents\pweb1-atividades\revisao-laravel-tema> curl.exe -i http://127.0.0.1:8000/servicos/0/simular
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Thu, 10 Dec 2026 18:24:36 GMT
+
+PS C:\Users\breno\Documents\pweb1-atividades\revisao-laravel-tema> curl.exe -i http://127.0.0.1:8000/servicos/0/simular/2.5
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Thu, 10 Dec 2026 18:24:43 GMT
+
+PS C:\Users\breno\Documents\pweb1-atividades\revisao-laravel-tema> curl.exe -i "http://127.0.0.1:8000/servicos/0/simular/2.5?formato=json"
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Thu, 10 Dec 2026 18:24:50 GMT
+Content-Type: application/json
+{"servico":"Revis\u00e3o b\u00e1sica","horas":2.5,"total":375}
+
+PS C:\Users\breno\Documents\pweb1-atividades\revisao-laravel-tema> curl.exe -i http://127.0.0.1:8000/servicos/99/simular/2
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+date: Thu, 10 Dec 2026 18:24:57 GMT
+Content-Type: text/html; charset=utf-8
+```
+
+b) (como cada pedaço da URL chegou a cada parâmetro, e de onde vem o Request)
+
+Em /servicos/0/simular/2.5, o Laravel casa a URL com o modelo /servicos/{indice}/simular/{horas?} e liga cada pedaço ao parâmetro do método pelo nome: o 0 vai para $indice (convertido para int) e o 2.5 vai para $horas (convertido para float). Se o {horas?} não vier na URL, vale o valor padrão = 1. O ?formato=json não faz parte do caminho, é a query string, e é lida com $request->query('formato'). O Request não está na URL: o Laravel o entrega sozinho. O contêiner de serviços vê o tipo Request no método e injeta o objeto da requisição atual (injeção de dependência). Por isso a posição dele não importa: os parâmetros da rota são ligados pelo nome.
+
+c) Erro sem o `= 1`:
+
+A rota tem {horas?}, que é opcional, então a URL /servicos/0/simular casa com ela, mas o método exige um valor para $horas. O Laravel não tem de onde tirar esse valor, e a chamada falha. O = 1 resolve, porque dá ao método um valor para usar quando a URL não traz as horas. A regra é a mesma da /saudacao/{nome?} da Aula 05.
