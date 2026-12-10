@@ -3,6 +3,7 @@
 use App\Domain\Oficina\Revisao;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ServicoController;
+use Illuminate\Http\Request;
 
 Route::get('/', function () {
     return view('inicio', [
@@ -49,6 +50,20 @@ Route::get('/servicos/{indice}', [ServicoController::class, 'show'])
 Route::view('/sobre', 'sobre', ['versao' => '2.0'])->name('sobre');
 Route::view('/manutencao', 'manutencao', [], 503);
 Route::permanentRedirect('/catalogo', '/servicos');
+
+Route::match(['get', 'post'], '/contato', function (Request $request) {
+    if ($request->isMethod('post')) {
+        $request->validate(['mensagem' => 'required|min:10']);
+
+        return back()->with('sucesso', 'Mensagem recebida!');
+    }
+
+    return view('contato');
+})->name('contato');
+
+Route::any('/eco', function (Request $request) {
+    return ['verbo' => $request->method(), 'dados' => $request->all()];
+});
 
 // sempre por último
 Route::fallback(function () {
