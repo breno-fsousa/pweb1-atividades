@@ -105,3 +105,30 @@ Aparece o middleware web, o grupo que o Laravel aplica a todas as rotas do route
 A sessão do cadastro (R08): o session()->push('servicos', ...) guardava os serviços entre as requisições. Depende do middleware de sessão.
 O @csrf e o erro 419: o formulário e o curl -X POST passam pela proteção CSRF, que é um middleware do grupo.
 As mensagens de validação (@error, old() e back()->withErrors(...)): os erros e os dados digitados viajam pela sessão e são compartilhados com a view por um middleware do grupo. Os cookies laravel-session e XSRF-TOKEN no curl.exe -i também dele.
+
+## Tarefa 03
+
+a) curl.exe -I /catalogo e /inicio:
+HTTP/1.1 301 Moved Permanently
+HTTP/1.1 404 Not Found
+
+Location: /servicos
+```
+O 302 (Found) é um redirecionamento temporário: o endereço antigo continua valendo, e o navegador não deve substituí-lo. O 301 (Moved Permanently) é permanente: avisa que o recurso mudou de endereço definitivamente, para os navegadores e para os buscadores atualizarem favoritos e índices. O /catalogo é um endereço antigo que foi substituído de vez por /servicos, então o 301 é o certo. O /inicio do sábado era só um atalho para a raiz, e o 302 serve.
+
+b) curl.exe -i /manutencao:
+
+```
+PS C:\Users\breno\Documents\pweb1-atividades\revisao-laravel-tema> curl.exe -i http://127.0.0.1:8000/manutencao
+HTTP/1.1 503 Service Unavailable
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Thu, 10 Dec 2026 01:27:33 GMT
+Content-Type: text/html; charset=utf-8
+```
+O status continua 503 e o Content-Type continua text/html. O que mudou é o conteúdo: antes era uma frase solta, devolvida por uma closure, e agora é uma página completa com layout e menu, sem closure. O status passou a ser o 4º argumento do Route::view. No route:list, a coluna de ação deixa de mostrar Closure e passa a mostrar a classe interna do Laravel que entrega views (provavelmente Illuminate\Routing\ViewController.
+
+
+c) O Route::view serve para páginas que só mostram uma view, com dados fixos e sem lógica, como Sobre e Manutenção. É preciso um controller quando a página precisa de lógica: montar objetos, ler a sessão, validar um formulário, consultar dados ou escolher entre respostas diferentes (como o ServicoController).
