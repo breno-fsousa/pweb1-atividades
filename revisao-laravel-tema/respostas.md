@@ -248,3 +248,27 @@ a linha de lugar.
 
 Antes do Route::pattern, /servicos/novo casava com /servicos/{indice} do resource, com indice = "novo". Como o Laravel usa a primeira rota que casa, o redirecionamento precisava vir antes. Depois do Route::pattern, novo não tem dígitos, então não casa com o show, e a posição do redirecionamento deixa de importar (desde que fique acima do fallback).
 
+## Tarefa 09
+
+a) php artisan route:list --name=NOME-DA-ENTIDADE.
+
+PS C:\Users\breno\Documents\pweb1-atividades\revisao-laravel-tema> php artisan route:list --except-vendor --name=mecanicos
+
+
+  GET|HEAD       mecanicos ................................................................................................... mecanicos.index › MecanicoController@index
+  GET|HEAD       mecanicos/{indice} ............................................................................................ mecanicos.show › MecanicoController@show
+
+                                                                                                                                                       Showing [2] routes
+
+b) Aqui você usou except; na Tarefa 08, only. Reescreva cada um com o outro método.
+Quando cada um ca mais curto?
+
+Aqui, com only: ->only(['index', 'show']).
+Na Tarefa 08, com except: ->except(['edit', 'update', 'destroy']).
+
+O only fica mais curto quando você quer poucas rotas das 7 (aqui, 2). O except fica mais curto quando você quer quase todas e só descarta algumas (na Tarefa 08, o resource ficava com 4 e descartava 3). O only também é mais claro quando a lista é curta, porque diz exatamente o que existe.
+
+c) Acesse /barracas/create: qual rota atendeu? (Veja o route:list.) Na Aula 05 (A10),
+o resource tinha as 7 rotas. Por que não deixar as 7 aqui, com os métodos vazios?
+
+404 pelo fallback, porque nenhuma rota create existe. Quanto às 7 rotas com métodos vazios: um método vazio devolve null, e o Laravel responde com uma página em branco com status 200, como se a ação tivesse funcionado. O sistema passaria a ter endereços que parecem existir, mas não fazem nada. O route:list mostraria funcionalidades que não existem, e fica mais difícil de manter. Declarar só as rotas que existem (index e show) deixa o mapa honesto, e o resto cai corretamente no 404.
