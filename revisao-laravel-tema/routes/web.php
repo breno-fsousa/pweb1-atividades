@@ -22,13 +22,6 @@ Route::get('/status', function () {
     ];
 });
 
-Route::get('/simular/{quantidade}', function (float $quantidade) {
-    $revisao = new Revisao('Revisão básica', 90.0, 40000);
-    $total = number_format($revisao->calcularValor($quantidade), 2, ',', '.');
-
-    return "$quantidade h de {$revisao->getDescricao()} custam R$ $total";
-})->where('quantidade', '[0-9]+(\.[0-9]+)?');
-
 
 Route::get('/servicos', [ServicoController::class, 'index'])->name('servicos.index');
 
@@ -45,6 +38,11 @@ Route::post('/servicos', [ServicoController::class, 'store'])->name('servicos.st
 Route::get('/servicos/{indice}', [ServicoController::class, 'show'])
     ->whereNumber('indice')
     ->name('servicos.show');
+
+Route::get('/servicos/{indice}/simular/{horas?}', [ServicoController::class, 'simular'])
+    ->whereNumber('indice')
+    ->where('horas', '[0-9]+(\.[0-9]+)?')
+    ->name('servicos.simular');
 
 // Route::view(endereço, view, dados, status)
 Route::view('/sobre', 'sobre', ['versao' => '2.0'])->name('sobre');

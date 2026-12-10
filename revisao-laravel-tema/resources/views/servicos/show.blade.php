@@ -28,5 +28,16 @@
         @endforeach
     </ul>
 
+        <h3>Simular</h3>
+    <ul>
+        @foreach ([1, 2, 5] as $quantidade)
+            <li>
+                <a href="{{ route('servicos.simular', ['indice' => $indice, 'horas' => $quantidade]) }}">
+                    Simular {{ $quantidade }} h
+                </a>
+            </li>
+        @endforeach
+    </ul>
+
     <a href="{{ route('servicos.show', $indice) }}">{{ $servico->getDescricao() }}</a> ({{ $servico->tipo() }}):
 @endsection

@@ -151,3 +151,4 @@ Porque ele passou pelo roteamento, mas foi barrado antes de chegar à closure. A
 c) (por que o DELETE e o POST deram códigos diferentes)
 
 No /contato, a rota só aceita GET e POST. O DELETE não casa com nenhuma rota que aceite esse verbo, e o Laravel responde 405 (Method Not Allowed) já no roteamento, sem executar nenhum middleware. O POST casa com a rota, então o Laravel executa os middlewares e a proteção CSRF o recusa com 419, porque o curl não manda o token. Os dois são erros diferentes: o 405 é "esse verbo não existe nesse endereço" e o 419 é "o verbo existe, mas a requisição não tem o token".
+

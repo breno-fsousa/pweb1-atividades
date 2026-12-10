@@ -68,6 +68,27 @@ class ServicoController extends Controller
         return view('servicos.create');
     }
 
+        public function simular(Request $request, int $indice, float $horas = 1)
+    {
+        $servico = $this->itens()[$indice] ?? abort(404);
+
+        try {
+            $total = $servico->calcularValor($horas);
+        } catch (InvalidArgumentException $e) {
+            abort(422, $e->getMessage());
+        }
+
+        if ($request->query('formato') === 'json') {
+            return response()->json([
+                'servico' => $servico->getDescricao(),
+                'horas' => $horas,
+                'total' => $total,
+            ]);
+        }
+
+        return view('servicos.simular', compact('servico', 'horas', 'total'));
+    }
+
     public function store(Request $request)
     {
         $dados = $request->validate([
