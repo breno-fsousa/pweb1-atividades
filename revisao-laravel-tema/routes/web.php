@@ -11,9 +11,6 @@ Route::get('/', function () {
     ]);
 })->name('inicio');
 
-Route::get('/sobre', function () {
-    return 'MotorPrime: sistema de ordens de serviço de uma oficina mecânica';
-});
 
 Route::get('/status', function () {
     return [
@@ -31,9 +28,6 @@ Route::get('/simular/{quantidade}', function (float $quantidade) {
     return "$quantidade h de {$revisao->getDescricao()} custam R$ $total";
 })->where('quantidade', '[0-9]+(\.[0-9]+)?');
 
-Route::get('/manutencao', function () {
-    return response('Sistema em manutenção', 503);
-});
 
 Route::get('/servicos', [ServicoController::class, 'index'])->name('servicos.index');
 
@@ -50,6 +44,11 @@ Route::post('/servicos', [ServicoController::class, 'store'])->name('servicos.st
 Route::get('/servicos/{indice}', [ServicoController::class, 'show'])
     ->whereNumber('indice')
     ->name('servicos.show');
+
+// Route::view(endereço, view, dados, status)
+Route::view('/sobre', 'sobre', ['versao' => '2.0'])->name('sobre');
+Route::view('/manutencao', 'manutencao', [], 503);
+Route::permanentRedirect('/catalogo', '/servicos');
 
 // sempre por último
 Route::fallback(function () {
