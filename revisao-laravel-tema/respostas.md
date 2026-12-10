@@ -132,3 +132,22 @@ O status continua 503 e o Content-Type continua text/html. O que mudou é o cont
 
 
 c) O Route::view serve para páginas que só mostram uma view, com dados fixos e sem lógica, como Sobre e Manutenção. É preciso um controller quando a página precisa de lógica: montar objetos, ler a sessão, validar um formulário, consultar dados ou escolher entre respostas diferentes (como o ServicoController).
+
+##Tarefa 04
+
+a)
+
+Comando	            Status esperado
+-X DELETE /contato	405 Method Not Allowed
+-X POST /contato	419 (sem o token CSRF)
+/eco?x=1	200, com JSON parecido com {"verbo":"GET","dados":{"x":"1"}}
+-X PUT /eco	419
+
+
+b) (por que o PUT não chegou à closure)
+```
+Porque ele passou pelo roteamento, mas foi barrado antes de chegar à closure. A rota /eco casa com o PUT, e o Laravel então executa os middlewares do grupo web, entre eles a proteção CSRF, que recusa qualquer requisição de escrita (POST, PUT, PATCH e DELETE) sem um token válido. O curl não envia o token, então a resposta é 419, e a closure nunca roda. Já o GET passou porque a proteção só vale para verbos que alteram dados.
+```
+c) (por que o DELETE e o POST deram códigos diferentes)
+
+No /contato, a rota só aceita GET e POST. O DELETE não casa com nenhuma rota que aceite esse verbo, e o Laravel responde 405 (Method Not Allowed) já no roteamento, sem executar nenhum middleware. O POST casa com a rota, então o Laravel executa os middlewares e a proteção CSRF o recusa com 419, porque o curl não manda o token. Os dois são erros diferentes: o 405 é "esse verbo não existe nesse endereço" e o 419 é "o verbo existe, mas a requisição não tem o token".
