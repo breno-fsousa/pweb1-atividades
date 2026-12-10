@@ -201,3 +201,15 @@ Em /servicos/0/simular/2.5, o Laravel casa a URL com o modelo /servicos/{indice}
 c) Erro sem o `= 1`:
 
 A rota tem {horas?}, que é opcional, então a URL /servicos/0/simular casa com ela, mas o método exige um valor para $horas. O Laravel não tem de onde tirar esse valor, e a chamada falha. O = 1 resolve, porque dá ao método um valor para usar quando a URL não traz as horas. A regra é a mesma da /saudacao/{nome?} da Aula 05.
+
+## Tarefa 06
+
+a) A saída do git diff --no-index. Quais linhas mudaram e por quê? (Se o grupo dos
+produtos estiver certo, as rotas dele não mudam.)
+
+Mudaram as linhas da rota / e da rota contato, porque o que atende essas rotas deixou de ser uma Closure e passou a ser um método do PaginaController. As rotas de serviços não mudaram: endereço, verbo, nome e ação continuam iguais, porque o grupo só reorganizou o código e o Laravel gera as mesmas rotas. Isso prova que a refatoração não quebrou nada.
+
+b) O que deixou de se repetir no web.php? Quantas linhas ele tinha antes e quantas tem
+agora?
+
+Deixaram de se repetir, em cada rota de serviços: o ServicoController::class, o começo do endereço (/servicos) e o começo do nome (servicos.). Agora cada um aparece uma vez só, no grupo. O mesmo vale para o PaginaController::class nas duas rotas de páginas. Escreva o número de linhas que você anotou antes e o que o último comando mostrou, e comente a diferença. Pode ser que o arquivo tenha ficado com poucas linhas a menos, porque o ganho está mais na clareza do que no tamanho.
