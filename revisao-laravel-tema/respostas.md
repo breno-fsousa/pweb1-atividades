@@ -225,5 +225,26 @@ quebrou no menu? Devolva o ponto.
 
 Sem o ponto, o prefixo de nome é só admin, grudado no nome de cada rota, e os nomes viram adminpainel, adminlimpar e adminajuda. No route:list isso aparece na coluna de nome. O menu usa route('admin.painel'), que deixou de existir, e o Laravel lança Route [admin.painel] not defined em todas as páginas, porque o menu faz parte do layout. Isso mostra que o ponto faz parte do prefixo: o nome final é o prefixo mais o nome da rota, juntos.
 
+## Tarefa 08
 
+a) php artisan route:list --name=produtos. Sem o ->parameters, qual seria o nome
+do parâmetro? Teste e diga.
+
+O Route::resource deduz o nome do parâmetro singularizando o nome do recurso, usando regras do inglês. De servicos ele tira o s e gera {servico}. O método do controller espera $indice, e o Laravel liga os parâmetros da rota aos do método pelo nome; sem a correspondência, ele não sabe o que passar para $indice e dá erro. O ->parameters(['servicos' => 'indice']) corrige isso.
+
+b) O link Cadastrar do menu continuou funcionando, mesmo com o endereço novo. Por
+quê? E o curl.exe -I de /produtos/novo?
+
+Porque o link do menu usa route('servicos.create'), ou seja, o nome da rota. O nome continuou o mesmo, e o Laravel gerou o endereço novo (/servicos/create) sozinho. Se o link tivesse /servicos/novo escrito à mão, ele dependeria do redirecionamento. O curl.exe -I de /servicos/novo devolve 301 com Location para /servicos/create, para quem ainda usa o endereço antigo (favoritos, links salvos).
+
+c) O que apareceu em /produtos/abc antes e depois do Route::pattern? Por que o
+problema apareceu agora, e não no sábado?
+
+Antes, a URL casava com o show, o Laravel passava "abc" para o int $indice e o PHP lançava um TypeError (erro 500). Depois, o Route::pattern('indice', '[0-9]+') faz o parâmetro aceitar só dígitos, então /servicos/abc não casa com nenhuma rota e cai no fallback (404). O problema apareceu agora porque, no sábado e na Tarefa 06, o show tinha o ->whereNumber('indice'), e o resource não traz restrição nenhuma. Ao trocar a rota escrita à mão pelo resource, a restrição se perdeu. O Route::pattern devolve a restrição para todas as rotas com {indice}, de uma vez só.
+
+d) Antes do Route::pattern, por que o redirecionamento de /produtos/novo precisava
+car acima do resource? E depois do Route::pattern, ainda precisa? Teste mudando
+a linha de lugar.
+
+Antes do Route::pattern, /servicos/novo casava com /servicos/{indice} do resource, com indice = "novo". Como o Laravel usa a primeira rota que casa, o redirecionamento precisava vir antes. Depois do Route::pattern, novo não tem dígitos, então não casa com o show, e a posição do redirecionamento deixa de importar (desde que fique acima do fallback).
 
