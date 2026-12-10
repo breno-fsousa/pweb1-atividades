@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\PaginaController;
 use App\Http\Controllers\AdminController;
 
+
 Route::get('/status', function () {
     return [
         'sistema' => 'MotorPrime',
@@ -20,11 +21,7 @@ Route::get('/status', function () {
 Route::controller(ServicoController::class)
     ->prefix('servicos')->name('servicos.')
     ->group(function () {
-        Route::get('/', 'index')->name('index');
         Route::get('/json', 'json')->name('json');
-        Route::get('/novo', 'create')->name('create');
-        Route::post('/', 'store')->name('store');
-        Route::get('/{indice}', 'show')->whereNumber('indice')->name('show');
         Route::get('/{indice}/simular/{horas?}', 'simular')
             ->whereNumber('indice')
             ->where('horas', '[0-9]+(\.[0-9]+)?')
@@ -52,6 +49,12 @@ Route::prefix('admin')->name('admin.')
         Route::post('/limpar', 'limpar')->name('limpar');
         Route::view('/ajuda', 'admin.ajuda')->name('ajuda');
     });
+
+Route::permanentRedirect('/servicos/novo', '/servicos/create');
+
+Route::resource('servicos', ServicoController::class)
+    ->only(['index', 'create', 'store', 'show'])
+    ->parameters(['servicos' => 'indice']);
 
 // sempre por último
 Route::fallback(function () {
