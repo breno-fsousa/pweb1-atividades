@@ -272,3 +272,50 @@ c) Acesse /barracas/create: qual rota atendeu? (Veja o route:list.) Na Aula 05 (
 o resource tinha as 7 rotas. Por que não deixar as 7 aqui, com os métodos vazios?
 
 404 pelo fallback, porque nenhuma rota create existe. Quanto às 7 rotas com métodos vazios: um método vazio devolve null, e o Laravel responde com uma página em branco com status 200, como se a ação tivesse funcionado. O sistema passaria a ter endereços que parecem existir, mas não fazem nada. O route:list mostraria funcionalidades que não existem, e fica mais difícil de manter. Declarar só as rotas que existem (index e show) deixa o mapa honesto, e o resto cai corretamente no 404.
+
+## Tarefa 10
+
+a) O que aconteceu com a rota nova antes e depois do route:clear? Por que não usar o
+cache durante o desenvolvimento?
+
+Com o cache ligado, a rota nova não existia para o Laravel (404), porque ele lê o arquivo de rotas já compilado. Depois do route:clear, ele volta a ler o web.php e a rota funciona. Em desenvolvimento você muda as rotas toda hora, e o cache faria cada mudança parecer não funcionar, até alguém lembrar de limpar. O cache só vale em produção, onde as rotas não mudam e a velocidade conta.
+
+b) O erro do nome repetido. Sem o cache, o Laravel não avisou: para onde o link do menu
+apontava, e por quê? Por que é bom o cache recusar?
+
+Sem o cache, o Laravel não reclama: guarda os nomes em uma lista, e o último que usa o nome vence, então o route('servicos.index') aponta para uma só das duas rotas (escreva a que você viu e por quê, conferindo a ordem do arquivo). O resultado depende da ordem das rotas, o que é fácil de esquecer e faz um link ir para o lugar errado sem aviso. É bom o cache recusar porque o erro aparece na hora e diz qual nome está repetido, em vez de um bug silencioso em produção.
+
+c) Comparando rotas-antes.txt e rotas-depois.txt: quantas rotas havia e quantas
+há? Quantas closures sobraram? O que mudou nos endereços, e o que não mudou nos
+nomes?
+
+O que mudou nos endereços: o cadastro foi de /servicos/novo para /servicos/create, e surgiram /eco, /admin..., /mecanicos..., /catalogo e o 301. O que não mudou nos nomes: servicos.index, servicos.json, servicos.create, servicos.store e servicos.show continuaram iguais, por isso o menu e os links funcionaram sem alteração.
+
+d) As 12 respostas.
+
+
+1-O que é uma rota, e por que usar rotas em vez de acessar os arquivos direto? Uma rota liga um verbo e um endereço ao código que responde. Todo acesso entra por um único arquivo (public/index.php), então o código fica fora da pasta pública, os endereços ficam limpos e dá para aplicar proteções (sessão, CSRF) em um lugar só.
+
+2-O que vai no routes/web.php? Por que não há routes/api.php? No web.php vão as rotas de páginas, que passam pelo grupo de middleware web (sessão, cookies, CSRF). O projeto novo não traz o api.php, porque as versões recentes do Laravel só o criam sob pedido. Para criá-lo, use php artisan install:api (confira na documentação da sua versão).
+
+3-{nome} e {nome?}: {nome} é obrigatório; sem ele a rota não casa (404). {nome?} é opcional, e exige um valor padrão no parâmetro da função ou do método.
+
+4-Route::view e Route::redirect; 302 e 301: Route::view entrega uma view sem lógica; Route::redirect manda o navegador para outro endereço. O 302 é temporário, e o 301 é permanente (o endereço mudou de vez).
+
+5-any, match e o 419: any aceita todos os verbos, e match aceita só os que você listar. O POST do curl recebe 419 porque não traz o token CSRF, que o middleware web exige em requisições de escrita.
+
+6-Por que dar nome às rotas? O que o route() faz? O nome desacopla o link do endereço: se a URL mudar, nada quebra. O route() monta o endereço a partir do nome (e dos parâmetros).
+
+7-Por que um controller? Como a rota indica o método? Para separar a rota (o mapa) da lógica (MVC), o que deixa o código organizado e reaproveitável. A rota indica com [ServicoController::class, 'index'], ou, num grupo Route::controller, só com 'index'.
+
+8-Como o parâmetro da URL chega ao controller e à view? O Laravel liga cada {parte} da URL ao parâmetro do método com o mesmo nome. O controller usa o valor e o envia à view em um array ou com compact(), e a view mostra a variável.
+
+9-@extends, @section, @yield e @include: @extends diz qual layout a página usa; @section define o conteúdo de um bloco; @yield marca no layout onde o bloco entra; @include insere outra view (como o menu).
+
+10-O que um grupo economiza? A repetição do controller, do prefixo do endereço e do prefixo do nome (e de middlewares). Route::controller define o controller do grupo, prefix o começo do endereço e name o começo do nome.
+
+11-Route::resource, --resource, only e except: o resource cria as 7 rotas padrão (index, create, store, show, edit, update, destroy); o make:controller --resource cria o controller com os 7 métodos vazios; only escolhe as que ficam, e except as que saem.
+
+12-route:cache e route:clear: o route:cache junta as rotas num arquivo para o Laravel carregá-las mais rápido; o route:clear apaga esse arquivo. Em desenvolvimento não se usa o cache, porque as mudanças nas rotas não valeriam até limpá-lo.
+
+

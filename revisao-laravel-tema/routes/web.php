@@ -61,6 +61,10 @@ Route::resource('mecanicos', MecanicoController::class)
     ->except(['create', 'store', 'edit', 'update', 'destroy'])
     ->parameters(['mecanicos' => 'indice']);
 
+Route::get('/teste-cache', fn () => 'rota nova');
+
+Route::permanentRedirect('/catalogo', '/servicos')->name('servicos.index');
+
 // sempre por último
 Route::fallback(function () {
     return response()->view('nao-encontrada', [], 404);
